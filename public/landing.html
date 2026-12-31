@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Athletic Studio</title>
+<meta name="claude:search" content="Website for Athletic Studio, a premium gym with strength training, kickboxing, steam bath and massage. Visitors book classes from a weekly timetable, price a membership, watch an animated SVG athlete perform each discipline, punch a heavy bag, send waves down a battle rope, scroll alongside a cartoon runner who starts overweight and ends with abs, wipe a steamed-up window and drag a before and after slider. Black, red and bone, with a dramatic battle-rope photo. Gym landing page, fitness club site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* One night-gym palette in every theme: black floor, red tube light, bone chalk. */
+:root{color-scheme:dark;--k:#0c0a0a;--k2:#191515;--line:#3b3232;--red:#e3131f;--deep:#a50a14;--bone:#f3ece6;--dim:#bdb1aa;--big:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:var(--bone);font:17px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--big);font-weight:900;line-height:.95;margin:0;text-wrap:balance}h2{font-size:clamp(44px,6.4vw,76px)}h3{font-size:30px}p{margin:0;max-width:62ch}
+.band{padding-block:clamp(56px,8vw,112px)}.in{width:min(1240px,100% - clamp(32px,8vw,96px));margin-inline:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:center}
+.lead{font-size:19px;margin-top:18px}.note{font-size:14px;color:var(--dim);margin-top:14px}
+button,.btn{font:700 17px/1.2 "Sofia Sans",system-ui,sans-serif;min-height:48px;padding:12px 22px;border:2px solid transparent;border-radius:4px;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{background:#c10d18}.ghost{background:transparent;border-color:currentColor;color:inherit}.ghost:hover{background:var(--bone);color:var(--k);border-color:var(--bone)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #000}button:disabled{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.bone{background:var(--bone);color:#171211}.bone .note{color:#5f534d}.bone :focus-visible{outline-color:#000;box-shadow:none}
+label{display:block;font-weight:600;font-size:15px}input,textarea,select{width:100%;margin-top:6px;font:16px "Sofia Sans",system-ui,sans-serif;padding:12px 14px;min-height:48px;border-radius:4px;border:1.5px solid #75665f;background:#0c0a0a;color:var(--bone)}[hidden]{display:none!important}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--k);border-bottom:1px solid var(--line)}.nav .in{display:flex;align-items:center;gap:22px;min-height:64px}
+.logo{font:900 30px/1 var(--big);color:inherit;text-decoration:none;margin-right:auto;white-space:nowrap}
+.links{display:flex;gap:4px;white-space:nowrap}.links a{color:inherit;text-decoration:none;font-weight:600;font-size:16px;padding:12px 10px}.links a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:7px}
+#menu{display:none}.nav button{min-height:44px;padding:8px 16px}
+@media(max-width:1120px){#menu{display:inline-flex}.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--k);border-bottom:1px solid var(--line);padding:8px 5vw 18px;flex-direction:column}.links.open{display:flex}.links a{font-size:20px}.nav .in{gap:10px}}@media(max-width:480px){.logo{font-size:23px}.nav button{padding:8px 11px;font-size:15px}}
+.hero{position:relative;min-height:min(780px,calc(100svh - 64px));display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 20%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0a0aeb 0,#0c0a0a99 32%,#0c0a0a00 58%),linear-gradient(0deg,#0c0a0a 0,#0c0a0a00 32%)}
+.hero img{transform:translate3d(var(--px,0),var(--py,0),0) scale(1.05)}#h1 span{display:inline-block;will-change:transform}.hero .in{position:relative;z-index:2;padding-block:48px 64px}.hero h1{font-size:clamp(68px,10.5vw,148px);line-height:.82}.hero p{max-width:25em;font-size:20px;margin:22px 0 26px}
+@media(max-width:820px){.hero{min-height:min(720px,calc(100svh - 64px))}.hero img{object-position:54% 0}.hero::after{background:linear-gradient(0deg,#0c0a0a 12%,#0c0a0ad9 42%,#0c0a0a00 72%)}.hero .in{padding-bottom:36px}}
+</style>
+<header class="nav"><div class="in"><a class="logo" href="#top">Athletic Studio</a>
+<nav class="links" id="links" aria-label="Main"><a href="#train">Training</a><a href="#kickboxing">Kickboxing</a><a href="#steam">Steam bath</a><a href="#method">How we work</a><a href="#timetable">Timetable</a><a href="#plans">Plans</a><a href="#visit">Visit</a></nav>
+<button class="ghost" id="mine">Bookings <span id="cnt" style="margin-left:7px">0</span></button><a class="btn" href="/login" style="min-height:44px;padding:8px 16px;white-space:nowrap">Sign in</a><button class="ghost" id="menu" aria-expanded="false" aria-controls="links">Menu</button></div></header>
+<style>
+main section>.in,footer .in{position:relative;z-index:2}
+#guy{position:fixed;left:0;bottom:20px;height:clamp(132px,21vh,186px);width:auto;aspect-ratio:170/244;z-index:15;pointer-events:none;overflow:visible;transition:opacity .2s;transform-origin:100% 100%;will-change:transform}#guy.dim{opacity:.22}
+#track2{position:fixed;left:0;right:0;bottom:0;height:24px;background:#0c0a0a;border-top:2px solid #f3ece6;z-index:14;pointer-events:none;overflow:hidden}#track2 i{position:absolute;inset:0;background:var(--red);transform-origin:0 0;transform:scaleX(0)}#track2 b{position:absolute;left:0;top:0;font:800 16px/22px var(--big);white-space:nowrap;color:#fff}footer{padding-bottom:250px!important}
+@media(max-width:600px){#guy{height:118px}footer{padding-bottom:170px!important}}
+#cur{position:fixed;left:0;top:0;width:92px;height:92px;margin:-46px;z-index:30;pointer-events:none;opacity:0;transition:opacity .15s}#cur.on{opacity:1}#cur g{transform-origin:46px 46px;animation:spin 7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#cur text{font:900 23px var(--big);fill:#fff}
+@media(pointer:coarse){#cur{display:none}}
+</style>
+<div id="track2" aria-hidden="true"><i></i><b></b></div><svg id="guy" viewBox="-85 -238 170 244" aria-hidden="true"></svg>
+<svg id="cur" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="38" fill="#0c0a0acc"/><g><circle cx="46" cy="46" r="42" fill="none" stroke="#e3131f" stroke-width="5" stroke-dasharray="26 18"/></g><text x="46" y="54" text-anchor="middle" id="curt"></text></svg>
+<main id="top">
+<section class="hero"><img src="hero.jpg" alt="An athlete driving battle ropes in a dark gym lit by red tube lights" width="1672" height="941"><div class="in"><h1 aria-label="Athletic Studio" id="h1"></h1><p>Strength, kickboxing and conditioning on one floor. Steam and massage when the work is done.</p><div class="row"><a class="btn" href="#timetable">Book a class</a><a class="btn ghost" href="#plans">See plans</a></div></div></section>
+
+<style>
+.rope{overflow:hidden;padding-block:20px clamp(40px,6vw,80px)}#rope{display:block;width:100%;height:clamp(230px,28vw,340px);touch-action:pan-y;cursor:grab}
+.rope .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+</style>
+<section class="rope" aria-label="Battle rope"><canvas id="rope" aria-hidden="true"></canvas><div class="in"><div><h3>Your turn on the ropes</h3><p id="ropeMsg">Drag or swipe across the rope to send a wave.</p></div><button class="ghost" id="wave">Send a wave</button></div></section>
+
+<style>
+.train{background:var(--bone);color:#171211}.train .top{display:flex;flex-wrap:wrap;gap:16px 60px;justify-content:space-between;align-items:end;margin-bottom:36px}.train .top p{max-width:38ch}
+.disc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+#dl button{display:block;width:100%;text-align:left;background:none;color:#171211;border:0;border-bottom:1.5px solid #cbbeb5;border-radius:0;padding:9px 0;font:900 clamp(34px,4.4vw,54px)/1 var(--big);transition:padding .2s}
+#dl button:hover{padding-left:12px}#dl button[aria-selected=true]{background:var(--red);color:#fff;padding-left:18px;border-color:var(--red)}
+.dp{background:#171211;color:var(--bone);padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;gap:18px;position:sticky;top:84px;align-self:start}.dp svg{width:100%;height:auto;display:block}.tempo{display:flex;gap:24px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px}.tempo label{flex:1}.tempo input{appearance:none;background:none;border:0;padding:0;margin:0;min-height:44px;cursor:grab}.tempo input::-webkit-slider-runnable-track{height:4px;background:#85706c}.tempo input::-moz-range-track{height:4px;background:#85706c}.tempo input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--red)}.tempo b{font:900 46px/1 var(--big);font-variant-numeric:tabular-nums}.dp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:0}.dp dt{color:var(--dim)}.dp dd{margin:0;font-weight:600}
+@media(max-width:820px){.disc{grid-template-columns:minmax(0,1fr)}.dp{position:static}}
+</style>
+<section class="train band" id="train"><div class="in"><div class="top"><h2>Everything under one roof</h2><p>Pick a discipline to see who it suits, what to bring and how to book it.</p></div>
+<div class="disc"><div id="dl" role="tablist" aria-label="Disciplines" aria-orientation="vertical"></div><div class="dp" id="dp" role="tabpanel"></div></div></div></section>
+
+<style>
+.kick{background:var(--red);color:#fff;overflow:hidden}.kick .two{align-items:stretch}.kick .bagbox{position:relative;min-height:520px;margin-block:calc(-1*clamp(56px,8vw,112px))}.kick svg{position:absolute;inset:0;width:100%;height:100%;user-select:none;touch-action:manipulation}
+.zone{cursor:pointer}.zone:hover .hit{fill:#fff2}.zone.call .hit{fill:#f3ece6}.zone.call text{fill:#171211}.kick text{font:900 27px var(--big);fill:#f3ece6;pointer-events:none}
+.burst{animation:bur .42s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes bur{from{transform:scale(.25);opacity:1}70%{opacity:1}to{transform:scale(1.25);opacity:0}}.call{font:900 clamp(60px,9vw,112px)/.9 var(--big);margin:26px 0 8px;min-height:.9em}.stats{display:flex;gap:34px;margin:0 0 22px}.stats b{display:block;font:900 46px/1 var(--big);font-variant-numeric:tabular-nums}
+.kick .go{background:#0c0a0a}.kick .go:hover{background:#2b2020}.kick .txt{align-self:center;position:relative}
+@media(max-width:820px){.kick .bagbox{margin-block:0 calc(-1*clamp(56px,8vw,112px));min-height:480px}}
+</style>
+<section class="kick band" id="kickboxing"><div class="in two"><div class="txt"><h2>Kickboxing, from first jab to full rounds</h2><p class="lead">Stance and guard first. Then combinations, pads, bag rounds and controlled partner drills. Beginners train in their own batch.</p>
+<div class="call" id="call" aria-live="assertive">Ready?</div><div class="stats"><div><b id="pts">0</b>clean hits</div><div><b id="secs">20</b>seconds</div><div><b id="best">0</b>your best</div></div>
+<div class="row"><button class="go" id="round">Start a round</button><button class="ghost" data-filter="Kickboxing">See kickboxing classes</button></div><p style="margin-top:14px">Hit the part of the bag that lights up. Keys 1, 2 and 3 work too.</p></div>
+<div class="bagbox"><svg viewBox="0 0 500 640" preserveAspectRatio="xMidYMin meet" aria-label="Heavy bag with head, body and low targets">
+<defs><linearGradient id="bg"><stop offset="0" stop-color="#352c2b"/><stop offset=".3" stop-color="#1d1716"/><stop offset="1" stop-color="#070505"/></linearGradient></defs>
+<ellipse cx="270" cy="622" rx="150" ry="13" fill="#a50a14"/><path d="M150-200h200V14H150z" fill="#0c0a0a"/><path d="M130 14h240v12H130z" fill="#322827"/>
+<g id="bag"><g stroke="#170d0d" stroke-width="7" fill="none"><path d="M250 22v44M250 62l-64 62M250 62l64 62M250 62v58"/></g><circle cx="250" cy="62" r="11" fill="#170d0d"/>
+<path d="M170 118q80-22 160 0v442q-80 40-160 0z" fill="url(#bg)"/><path d="M170 118q80-22 160 0v15q-80 21-160 0z" fill="#4a3d3b"/><path d="M182 142q5 210 0 408" stroke="#ffffff30" stroke-width="5" fill="none"/>
+<g class="zone" data-z="0"><rect class="hit" x="194" y="164" width="112" height="86" rx="6" fill="#ffffff0d" stroke="#f3ece6" stroke-width="3"/><text x="250" y="216" text-anchor="middle">1 Head</text></g>
+<g class="zone" data-z="1"><rect class="hit" x="194" y="288" width="112" height="98" rx="6" fill="#ffffff0d" stroke="#f3ece6" stroke-width="3"/><text x="250" y="346" text-anchor="middle">2 Body</text></g>
+<g class="zone" data-z="2"><rect class="hit" x="194" y="424" width="112" height="98" rx="6" fill="#ffffff0d" stroke="#f3ece6" stroke-width="3"/><text x="250" y="482" text-anchor="middle">3 Low</text></g></g><g id="fx" pointer-events="none"></g>
+</svg></div></div></section>
+
+<style>
+.steam{background:#1d1513}.glass{position:relative;aspect-ratio:5/4;border:10px solid #0c0a0a;overflow:hidden}.glass svg,.glass canvas{position:absolute;inset:0;width:100%;height:100%}.glass canvas{touch-action:pan-y;cursor:crosshair}
+.steps{list-style:none;margin:26px 0;padding:0}.steps li{display:grid;grid-template-columns:108px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid #52413c}.steps b{font:800 26px/1.1 var(--big)}
+</style>
+<section class="steam band" id="steam"><div class="in two"><div><div class="glass"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a tiled steam room with a bench, towels and a warm lamp">
+<defs><pattern id="tl" width="50" height="30" patternUnits="userSpaceOnUse"><path d="M0 0h50v30H0z" fill="#74332a"/><path d="M1 1h48v28H1z" fill="#8a4034"/><path d="M1 1h48v3H1z" fill="#a8574a"/></pattern><radialGradient id="lm" cx=".5" cy="0" r=".9"><stop stop-color="#ffd9a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs>
+<path d="M0 0h500v300H0z" fill="url(#tl)"/><path d="M0 0h110v300L0 370z" fill="#3a1510" opacity=".55"/><path d="M0 370l110-70h390v100H0z" fill="#4b211a"/>
+<path d="M110 208h390v26H110z" fill="#d99a62"/><path d="M110 234h390v12H110z" fill="#99602f"/><path d="M130 246h20v62h-20zM300 246h20v62h-20zM460 246h20v62h-20z" fill="#7c4a22"/>
+<path d="M110 118h390v14H110z" fill="#c98952"/><path d="M110 150h390v14H110z" fill="#c98952"/>
+<g><rect x="350" y="180" width="96" height="14" rx="7" fill="#fff"/><rect x="350" y="194" width="96" height="14" rx="7" fill="#e3131f"/><rect x="356" y="167" width="84" height="14" rx="7" fill="#e9ddd4"/></g>
+<path d="M196 164h58l-7 44h-44z" fill="#b87942"/><path d="M196 164h58l-1 8h-56zM200 190h50l-1 7h-48z" fill="#4a3329"/><path d="M200 164q25-46 50 0" fill="none" stroke="#4a3329" stroke-width="4"/>
+<path d="M292 0h36v18h-36z" fill="#2a1512"/><path d="M280 18h60l12 20h-84z" fill="#ffe2b0"/><path d="M100 30h420v300H100z" fill="url(#lm)"/></svg><canvas id="fog" aria-hidden="true"></canvas></div><div class="row" style="margin-top:14px"><p style="flex:1 1 14em">Wipe the glass to look inside.</p><button class="ghost" id="resteam">Steam it up</button></div></div>
+<div><h2>Steam bath and recovery</h2><p class="lead">Training is half of it. Sit in the heat, rinse cool, then book a massage if your legs need more help.</p>
+<ol class="steps"><li><b>Rinse</b><span>Shower first and leave your phone in the locker.</span></li><li><b>Steam</b><span>10 to 15 minutes at a time. Step out sooner if you feel light-headed.</span></li><li><b>Cool down</b><span>A cool shower and a glass of water before anything else.</span></li><li><b>Massage</b><span>Sports or relaxation, booked by the half hour or hour.</span></li></ol>
+<button data-ask="Steam bath and massage slot">Request a recovery slot</button><p class="note">Check with your doctor before using steam if you are pregnant or have a heart or blood-pressure condition.</p></div></div></section>
+
+<style>
+.bend{background:var(--red);overflow:hidden}.bend svg{display:block;width:100%;height:clamp(150px,17vw,220px);position:relative;z-index:2}.bend text{font:900 clamp(56px,7.4vw,104px)/1 var(--big);fill:#fff;user-select:none}
+.method .track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:44px 0 0}.method .track button{background:none;color:inherit;border:0;border-top:8px solid #cbbeb5;border-radius:0;padding:14px 8px 10px 0;font:900 clamp(24px,3vw,40px)/1 var(--big);justify-content:flex-start;align-items:flex-start;text-align:left}.method .track button.on{border-color:var(--red)}.method .track button[aria-current]{color:#c40d18}
+#week{appearance:none;height:44px;background:none;border:0;padding:0;margin:0;min-height:44px;cursor:grab}#week::-webkit-slider-runnable-track{height:6px;background:#171211}#week::-moz-range-track{height:6px;background:#171211}#week::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;background:var(--red);border:4px solid #171211}#week::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--red);border:4px solid #171211}
+.now{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:26px;min-height:190px}.now .wk{font:900 clamp(84px,12vw,150px)/.8 var(--big);color:#c40d18}.now ul{margin:0;padding:0;list-style:none}.now li{padding:8px 0;border-bottom:1.5px solid #cbbeb5}
+@media(max-width:820px){.now{grid-template-columns:minmax(0,1fr)}.method .track button{font-size:clamp(15px,4.4vw,22px);padding-right:2px}}
+</style>
+<section class="bend" id="bend" aria-hidden="true"><svg><path id="bp1" fill="none"/><text><textPath href="#bp1" id="btp"></textPath></text></svg></section>
+<section class="method band bone" id="method"><div class="in"><h2>How we do what we do</h2><p class="lead">Twelve weeks, five stages. Slide through and see what happens when.</p>
+<div class="track" id="track"></div><label for="week" class="note" style="margin:12px 0 0">Week</label><input type="range" id="week" min="1" max="12" value="1">
+<div class="now" aria-live="polite"><div class="wk" id="wk"></div><div><h3 id="mt"></h3><p id="mp" style="margin-top:12px"></p></div><ul id="ml"></ul></div></div></section>
+
+<style>
+.ba .in{display:grid;gap:34px}.cmp{position:relative;aspect-ratio:2/1;min-height:360px;width:100%;overflow:hidden;background:#2a2120;--x:50%}.cmp>div{position:absolute;inset:0}.cmp .a{clip-path:inset(0 0 0 var(--x))}.cmp svg,.cmp img{width:100%;height:100%;display:block;object-fit:cover}
+.cmp .bar{left:var(--x);width:6px;right:auto;margin-left:-3px;background:#fff;pointer-events:none}.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='%23e3131f' stroke-width='5'%3E%3Cpath d='M22 17L12 27l10 10M32 17l10 10-10 10'/%3E%3C/svg%3E")}
+.cmp input{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.cmp:has(input:focus-visible){outline:3px solid #fff;outline-offset:4px}.cmp span{position:absolute;bottom:16px;font:900 32px/1 var(--big);background:#0c0a0a;padding:8px 14px;pointer-events:none}.cmp .l{left:16px}.cmp .r{right:16px;background:var(--red)}
+.up{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:20px;align-items:end}.up input{padding:9px}@media(max-width:820px){.up{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ba band"><div class="in"><div><h2>Before and after</h2><p class="lead">The change we care about most is what you can do. Drag across to go from an unloaded bar to a loaded one overhead.</p></div>
+<div class="cmp" id="cmp"><div id="bf"></div><div class="a" id="af"></div><div class="bar"></div><span class="l">Week 1</span><span class="r">Week 12</span><input type="range" id="cmp-o" min="0" max="100" value="50" aria-label="Compare week 1 with week 12"></div>
+<div class="up"><p class="note" style="margin:0">An illustration, not a member’s result. Load your own two photos to compare them here. They stay on your device and are gone when you close the page.</p><label>Before photo<input type="file" id="fb" accept="image/*"></label><label>After photo<input type="file" id="fa" accept="image/*"></label></div></div></section>
+
+<style>
+.crowd{position:relative;background:#0c0a0a}.crowd .ph{height:clamp(240px,34vw,440px);background:url(hero.jpg) 0 62%/185% auto no-repeat;position:relative}.crowd .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c0a0a,#0c0a0a00 60%)}.crowd h2{margin-top:-1.1em;position:relative}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:36px 0 64px}.rules p{color:var(--dim);margin-top:10px;font-size:16px}
+.hrs{display:flex;align-items:flex-end;gap:4px;height:190px;margin-top:20px}.hrs button{flex:1;padding:0;min-height:0;height:100%;background:none;border:0;border-radius:0;align-items:flex-end}.hrs i{display:block;width:100%;background:#5a4b48}.hrs button:hover i{background:#85706c}.hrs [aria-pressed=true] i{background:var(--red)}.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin-top:8px}
+@media(max-width:820px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.crowd .ph{background-size:auto 150%}}
+</style>
+<section class="crowd" id="crowd"><div class="ph"></div><div class="in" style="padding-bottom:clamp(56px,8vw,112px)"><h2>A premium crowd, by design</h2><p class="lead">Good equipment is easy to buy. A floor full of people who respect it takes a few house rules.</p>
+<div class="rules"><div><h3>Everyone gets an intro</h3><p>New members meet a coach before their first session.</p></div><div><h3>Racks go back</h3><p>Re-rack plates, wipe the bench, share the station.</p></div><div><h3>No filming others</h3><p>Record your own lift, with nobody else in the frame.</p></div><div><h3>Room to work</h3><p>Every class has a set number of places and a waitlist.</p></div></div>
+<h3 id="hrT"></h3><div class="hrs" id="hrs" role="group" aria-label="Expected crowd by hour"></div><div class="ax"><span>5 am</span><span>10 am</span><span>4 pm</span><span>10 pm</span></div><p class="note">Sample weekday pattern. Pick an hour to plan your visit.</p></div></section>
+
+<style>
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:32px 0 16px}.days button{flex-direction:column;background:none;color:#171211;border:1.5px solid #a99a91;padding:9px 2px;font-size:15px}.days b{font:900 34px/1 var(--big)}.days [aria-pressed=true]{background:#171211;color:#fff;border-color:#171211}
+.flt button{min-height:44px;padding:8px 16px;font-size:15px;background:none;border-color:#a99a91;color:#171211}.flt [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cls{display:grid;grid-template-columns:130px minmax(0,1.3fr) minmax(0,1fr) 170px;gap:10px 20px;align-items:center;border-top:1.5px solid #cbbeb5;padding:14px 0}.cls time{font:900 34px/1 var(--big)}.cls strong{font-size:20px;display:block;line-height:1.2}.cap{height:8px;background:#d9cdc4;margin-top:6px}.cap i{display:block;height:100%;background:var(--red)}.cls small{font-size:15px}.cls button{padding-inline:12px}
+@media(max-width:720px){.cls{grid-template-columns:84px minmax(0,1fr) 112px}.cls time{font-size:26px}.cls .sp{grid-column:2/4;grid-row:2}.cls button{grid-column:3;grid-row:1;font-size:15px;padding-inline:6px}.days b{font-size:26px}.days button{font-size:13px}}
+</style>
+<section class="band bone" id="timetable"><div class="in"><h2>Book a class</h2><div class="days" id="days" role="group" aria-label="Day"></div><div class="row flt" id="flt" role="group" aria-label="Class type"></div><div id="list" style="margin-top:22px" aria-live="polite"></div><p class="note">Sample timetable and place counts.</p></div></section>
+
+<style>
+.plans .two{align-items:stretch}.plans fieldset{border:0;padding:0;margin:0 0 28px}.plans legend{font:900 30px/1 var(--big);margin-bottom:12px;padding:0}
+.terms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.terms label,.adds label{position:relative;border:1.5px solid #6a5b57;border-radius:4px;cursor:pointer;padding:12px}.terms b{font:900 44px/.9 var(--big);display:block}.plans input[type=radio],.plans input[type=checkbox]{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.plans label:has(:checked){background:var(--bone);color:#171211;border-color:var(--bone)}.plans label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.adds{display:grid;gap:8px}.adds b{flex:none}.adds label{display:flex;justify-content:space-between;gap:16px;font-size:17px;min-height:50px;align-items:center}
+.card{background:var(--red);color:#fff;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;border-radius:14px}.card{transition:transform .18s ease-out}.card .tot{font:900 clamp(68px,9vw,112px)/.9 var(--big);margin:10px 0 4px;font-variant-numeric:tabular-nums}.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:26px 0;padding-top:20px;border-top:2px dashed #fff}.card dd{margin:0;text-align:right;font-weight:700}.card button{background:#0c0a0a;margin-top:auto}.card button:hover{background:#2b2020}
+@media(max-width:480px){.terms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="plans band" id="plans"><div class="in"><h2 style="margin-bottom:36px">Build your membership</h2><div class="two"><div>
+<fieldset><legend>How many months?</legend><div class="terms" id="terms"></div></fieldset><fieldset><legend>Add to the gym floor</legend><div class="adds" id="adds"></div></fieldset><label for="start">Start date</label><input type="date" id="start"></div>
+<div class="card"><h3>Studio membership</h3><div class="tot" id="tot"></div><p id="per"></p><dl><dt>Starts</dt><dd id="ds"></dd><dt>Runs until</dt><dd id="de"></dd><dt>Includes</dt><dd id="inc"></dd></dl><button id="getplan">Request this plan</button><p style="margin-top:14px;font-size:15px">Sample prices. You pay at the front desk, not here.</p></div></div></div></section>
+
+<style>
+details{border-top:1.5px solid #cbbeb5}details:last-child{border-bottom:1.5px solid #cbbeb5}summary{font:800 27px/1.1 var(--big);padding:16px 0;cursor:pointer}details p{padding-bottom:18px}
+.visit form{display:grid;gap:16px}.visit dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 26px;margin:28px 0 0}.visit dt{color:var(--dim)}.visit dd{margin:0;font-weight:600}
+footer{background:var(--red);color:#fff;padding:36px 0}footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}footer .big{font:900 clamp(56px,11vw,150px)/.8 var(--big);flex-basis:100%}footer a{color:#fff;padding:10px 0;display:inline-block}
+</style>
+<section class="band bone"><div class="in two" style="align-items:start"><h2>Before you walk in</h2><div>
+<details open><summary>I have never trained before. Is that fine?</summary><p>Yes. Start with the coach intro, then the beginner batches in strength and kickboxing.</p></details>
+<details><summary>What do I need for kickboxing?</summary><p>Hand wraps, a water bottle and clothes you can kick in. Ask the front desk about gloves for your first class.</p></details>
+<details><summary>Can I freeze my membership?</summary><p>Ask the front desk before you travel. They can tell you what your plan allows.</p></details>
+<details><summary>What if a class is full?</summary><p>Join the waitlist from the timetable. It shows in your bookings until you leave it or the front desk confirms your place.</p></details></div></div></section>
+<section class="visit band" id="visit"><div class="in two" style="align-items:start"><div><h2>Come and see the floor</h2><p class="lead">Leave your number and the front desk will call to set a time.</p><dl><dt>Open</dt><dd>Monday to Saturday, 5 am to 10 pm<br>Sunday, 7 am to 1 pm</dd><dt>Address</dt><dd>To be added</dd><dt>Phone</dt><dd>To be added</dd></dl><p class="note">Sample opening hours.</p></div>
+<form id="form"><label for="vn">Name<input id="vn" autocomplete="name" required maxlength="60"></label><label for="vp">Phone<input id="vp" type="tel" autocomplete="tel" required maxlength="16"></label><label for="vm">What do you want to work on?<textarea id="vm" rows="4" maxlength="400"></textarea></label><button>Ask for a visit</button><p id="fmsg" role="status"></p></form></div></section></main>
+<footer><div class="in"><div class="big">Athletic Studio</div><a href="#top">Back to top</a><button class="ghost" id="deskb" hidden>Open front desk</button></div></footer>
+
+<style>
+dialog{background:var(--k2);color:var(--bone);border:0;border-top:8px solid var(--red);padding:clamp(22px,4vw,36px);width:min(560px,calc(100vw - 24px));max-height:88vh;overflow:auto}#desk{width:min(980px,calc(100vw - 24px))}dialog::backdrop{background:#000c}.tick{display:block;margin-top:18px;fill:none;stroke:var(--red);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}.tick *{stroke-dasharray:1;animation:dr .5s ease-out both}.tick path{stroke:#fff;animation-delay:.4s}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}dialog form{display:grid;gap:16px;margin-top:18px}.dh{display:flex;justify-content:space-between;gap:16px;align-items:start}.dh button{min-height:44px;padding:8px 14px}
+.it{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.it div{flex:1 1 220px}.it strong{display:block}.it button,.it select{min-height:44px;width:auto;margin:0}.st{font-weight:700}
+</style>
+<dialog id="bk" aria-labelledby="bt"><div class="dh"><h3 id="bt"></h3><button class="ghost" data-x>Close</button></div><p id="bd" style="margin-top:10px"></p><form id="bf2"><label for="bn">Name<input id="bn" autocomplete="name" required maxlength="60"></label><label for="bp">Phone<input id="bp" type="tel" autocomplete="tel" required maxlength="16"></label><p id="be" role="alert" hidden></p><button id="bs">Confirm</button></form><div id="ok" hidden><svg class="tick" viewBox="0 0 120 120" width="110" aria-hidden="true"><circle cx="60" cy="60" r="50" pathLength="1"/><path d="M36 62l17 17 33-37" pathLength="1"/></svg><p id="okp" role="status" style="margin:18px 0"></p><button id="okb">See my bookings</button></div></dialog>
+<dialog id="my" aria-labelledby="myt"><div class="dh"><h3 id="myt">Your bookings</h3><button class="ghost" data-x>Close</button></div><div id="mylist" style="margin-top:18px"></div><p class="note" id="sync"></p></dialog>
+<dialog id="desk" aria-labelledby="dkt"><div class="dh"><h3 id="dkt">Front desk</h3><button class="ghost" data-x>Close</button></div><p class="note">Every request from signed-in visitors. Only you and editors of this page can open this.</p><label for="dq" style="margin:16px 0">Search by name, phone or class<input id="dq" type="search"></label><div id="dlist"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),A=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nice=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}),rs=n=>'₹'+n.toLocaleString('en-IN');
+const clock=t=>{const[h,m]=t.split(':').map(Number);return(h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' am':' pm')};
+const seen=(el,f)=>new IntersectionObserver(e=>f(e[e.length-1].isIntersecting)).observe(el);
+
+/* nav */
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('links').classList.toggle('open'));
+$('links').onclick=()=>{$('links').classList.remove('open');$('menu').setAttribute('aria-expanded',false)};
+A('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+A('dialog').forEach(d=>d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+
+/* battle rope: a damped wave along one string */
+{const c=$('rope'),g=c.getContext('2d'),N=110,y=new Float32Array(N),v=new Float32Array(N);let W=0,H=0,run=0,vis=true,last=null,waves=0,lx=0;
+const base=i=>{const t=i/(N-1);return H*(.36+.2*Math.sin(t*3.1)+.05*Math.sin(t*9))},th=i=>{const t=i/(N-1);return H*(.07+.1*t*t)};
+const draw=()=>{g.clearRect(0,0,W,H);const P=[];for(let i=0;i<N;i++)P.push([(i/(N-1)*1.08-.04)*W,base(i)+y[i]]);
+ const line=(o,col,k)=>{g.strokeStyle=col;g.lineCap='round';for(let i=1;i<N;i++){g.lineWidth=th(i)*k;g.beginPath();g.moveTo(P[i-1][0],P[i-1][1]+o*th(i));g.lineTo(P[i][0],P[i][1]+o*th(i));g.stroke()}};
+ line(.55,'#1a0608',1.25);line(0,'#2b2526',1);line(-.16,'#4b4243',.6);line(.36,'#a50a14',.2);
+ let d=0;g.strokeStyle='#0c0a0a';for(let i=1;i<N;i++){const dx=P[i][0]-P[i-1][0],dy=P[i][1]-P[i-1][1],L=Math.hypot(dx,dy),T=th(i);d+=L;if(d>T*.42){d=0;const nx=-dy/L,ny=dx/L,tx=dx/L,ty=dy/L;g.lineWidth=Math.max(2,T*.1);g.beginPath();g.moveTo(P[i][0]+nx*T*.5-tx*T*.2,P[i][1]+ny*T*.5-ty*T*.2);g.quadraticCurveTo(P[i][0]+tx*T*.12,P[i][1]+ty*T*.12,P[i][0]-nx*T*.5+tx*T*.24,P[i][1]-ny*T*.5+ty*T*.24);g.stroke()}}};
+const step=()=>{let e=0;for(let k=0;k<5;k++){for(let i=1;i<N-1;i++)v[i]=(v[i]+.32*(y[i-1]+y[i+1]-2*y[i]))*.9965;for(let i=1;i<N-1;i++){y[i]+=v[i];e=Math.max(e,Math.abs(y[i])+Math.abs(v[i]))}}draw();if(e>.4&&vis)run=requestAnimationFrame(step);else run=0};
+const go=()=>{if(!run&&vis){if(calm)draw();else run=requestAnimationFrame(step)}};
+const push=(x,p)=>{const m=Math.round((x/W+.04)/1.08*(N-1));for(let i=1;i<N-1;i++){const q=Math.exp(-((i-m)**2)/26);y[i]=Math.max(-H*.34,Math.min(H*.36,y[i]+p*q))}go()};
+const count=()=>{waves++;$('ropeMsg').textContent=waves+(waves===1?' wave':' waves')+(waves<10?'. Keep the rope moving.':waves<25?'. Now you are breathing.':'. Take 20 seconds, then go again.')};
+c.onpointerdown=e=>{last=e.offsetY;lx=e.offsetX;push(e.offsetX,(e.offsetY-base(Math.round(e.offsetX/W*(N-1)))-0)*.5);count()};
+c.onpointermove=e=>{if(last===null){last=e.offsetY;return}const p=e.offsetY-last;last=e.offsetY;push(e.offsetX,p*(e.buttons?1:.45));if(e.buttons&&Math.abs(e.offsetX-lx)>90){lx=e.offsetX;count()}};c.onpointerleave=()=>last=null;
+$('wave').onclick=()=>{push(W*.1,-H*.4);count()};
+const ro=new ResizeObserver(()=>{const r=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);draw()});ro.observe(c);seen(c,s=>{vis=s;go()});
+setTimeout(()=>{if(!calm)push(W*.12,-H*.34)},900)}
+
+/* disciplines */
+let tempo=100;
+const D=[['Strength','bar','Barbells, racks, machines and free weights, with a coach on the floor.','Anyone building muscle or getting stronger','60 min','Shoes with a flat sole, towel'],
+['Kickboxing','glove','Stance, guard and combinations, then pads and bag rounds.','Beginners to fighters, in separate batches','60 min','Hand wraps, water'],
+['Ropes and HIIT','rope','Battle ropes, sleds and short intervals. Hard, fast and finished.','Fat loss and conditioning','45 min','Towel, more water than you think'],
+['CrossFit','bell','Lifts, gymnastics and engine work, scaled to your level.','People who like a clock and a crowd','60 min','Training shoes, skipping rope if you own one'],
+['Yoga','mat','Mobility, breath and balance to keep lifters moving well.','Stiff hips, tight shoulders, busy heads','60 min','Mat if you prefer your own'],
+['Zumba','sound','Loud music, easy steps and an hour that goes quickly.','Anyone who hates treadmills','50 min','Light shoes'],
+['Personal training','bar','One coach, one plan, and every session written down.','A clear goal or a return from a long break','60 min','Your training history'],
+['Steam and massage','towel','A tiled steam bath, plus sports or relaxation massage.','The day after leg day','30 or 60 min','Swimwear, towel']];
+const T=['Strength','Kickboxing','Ropes and HIIT','CrossFit','Yoga','Zumba'];
+$('dl').innerHTML=D.map((d,i)=>`<button role="tab" id="d${i}" aria-controls="dp">${d[0]}</button>`).join('');
+const pick=i=>{const d=D[i];A('#dl button').forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});$('dp').innerHTML=`<svg viewBox="0 0 400 290" id="rig" role="img" aria-label="Animated athlete: ${d[0]}"></svg><div class="tempo"><label for="tempo">Tempo<input type="range" id="tempo" min="0" max="250" value="${tempo}"></label><div><b id="reps">0</b> ${{Yoga:"flows",Zumba:"steps","Steam and massage":"breaths"}[d[0]]||"reps"}</div></div><h3>${d[0]}</h3><p>${d[2]}</p><dl><dt>Suits</dt><dd>${d[3]}</dd><dt>Length</dt><dd>${d[4]}</dd><dt>Bring</dt><dd>${d[5]}</dd></dl>`+(T.includes(d[0])?`<button data-filter="${d[0]}">See class times</button>`:`<button data-ask="${d[0]}">Request a session</button>`);dispatchEvent(new CustomEvent('disc',{detail:i}));$('tempo').oninput=e=>tempo=+e.target.value};
+A('#dl button').forEach((b,i)=>{b.onclick=()=>{pick(i);if(innerWidth<=820)$('dp').scrollIntoView({block:'center'})};b.onkeydown=e=>{const k={ArrowDown:1,ArrowUp:-1}[e.key];if(k){e.preventDefault();const n=(i+k+D.length)%D.length;pick(n);$('d'+n).focus()}}});pick(0);
+
+/* kickboxing round */
+{let a=0,w=0,raf=0,on=0,z=-1,p=0,t=0,tm;const bag=$('bag'),Z=A('.zone'),names=[['Jab','Cross','High kick'],['Body hook','Teep','Knee'],['Low kick','Sweep low']];$('best').textContent=get('as_best',0);
+const sw=()=>{w=(w-a*.02)*.965;a+=w;bag.setAttribute('transform',`rotate(${a.toFixed(2)} 250 22)`);raf=Math.abs(a)+Math.abs(w)>.05?requestAnimationFrame(sw):0};
+const next=()=>{let n;do n=Math.floor(Math.random()*3);while(n===z);z=n;Z.forEach((e,i)=>e.classList.toggle('call',i===z));const q=names[z];$('call').textContent=q[Math.floor(Math.random()*q.length)]};
+const boom=(i,v)=>{if(calm)return;const m=$('bag').ownerSVGElement,p=v?new DOMPoint(v.clientX,v.clientY).matrixTransform(m.getScreenCTM().inverse()):{x:250,y:[207,337,473][i]},good=on&&i===z,L=[...Array(12)].map((_,k)=>{const a=k*Math.PI/6+Math.random()*.3,r=62+Math.random()*48;return `M${p.x+Math.cos(a)*30} ${p.y+Math.sin(a)*30}L${p.x+Math.cos(a)*r} ${p.y+Math.sin(a)*r}`}).join('');
+$('fx').insertAdjacentHTML('beforeend',`<g class="burst"><path d="${L}" stroke="${good||!on?'#fff':'#0c0a0a'}" stroke-width="9" stroke-linecap="round"/><circle cx="${p.x}" cy="${p.y}" r="24" fill="none" stroke="#fff" stroke-width="7"/></g>`);const e=$('fx').lastElementChild;setTimeout(()=>e.remove(),450)};
+const hit=(i,dir,v)=>{boom(i,v);if(!calm){w+=dir*(1.1+i*.35);if(!raf)raf=requestAnimationFrame(sw)}if(on&&i===z){$('pts').textContent=++p;next()}else if(!on)$('call').textContent=['Head shot','Body shot','Low shot'][i]};
+Z.forEach((e,i)=>e.onpointerdown=v=>{const r=e.getBoundingClientRect();hit(i,v.clientX>r.left+r.width/2?1:-1,v)});
+addEventListener('keydown',e=>{if(on&&/^[123]$/.test(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName))hit(e.key-1,Math.random()<.5?1:-1)});
+$('round').onclick=()=>{clearInterval(tm);on=1;p=0;t=20;$('pts').textContent=0;$('secs').textContent=t;$('round').textContent='Restart round';next();
+tm=setInterval(()=>{$('secs').textContent=--t;if(t<=0){clearInterval(tm);on=0;z=-1;Z.forEach(e=>e.classList.remove('call'));const b=Math.max(p,get('as_best',0));put('as_best',b);$('best').textContent=b;$('call').textContent='Time!';$('round').textContent='Go again'}},1000)}}
+
+/* steamed glass */
+{const c=$('fog'),g=c.getContext('2d');let W=0,H=0,l=null,idle=99,vis=0;
+const fill=()=>{g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#d9d3cf';g.clearRect(0,0,W,H);g.globalAlpha=.93;g.fillRect(0,0,W,H);for(let i=0;i<150;i++){g.globalAlpha=.35;g.fillStyle=i%2?'#fff':'#a89d97';g.beginPath();g.arc(Math.random()*W,Math.random()*H,1+Math.random()*3,0,7);g.fill()}g.globalAlpha=1};
+const wipe=(x,y)=>{g.globalCompositeOperation='destination-out';g.lineWidth=Math.max(44,W*.13);g.lineCap='round';g.globalAlpha=.9;g.beginPath();g.moveTo(...(l||[x-.1,y]));g.lineTo(x,y);g.stroke();l=[x,y];idle=0};
+c.onpointerdown=e=>{l=null;wipe(e.offsetX,e.offsetY)};c.onpointermove=e=>wipe(e.offsetX,e.offsetY);c.onpointerleave=()=>l=null;$('resteam').onclick=fill;
+const start=()=>{fill();[.4,.52,.64].forEach((y,k)=>{l=null;for(let i=0;i<=20;i++)wipe(W*(.24+k*.04+.56*i/20),H*(y-.1*i/20+.02*Math.sin(i/3)))});l=null;idle=99};
+const ro=new ResizeObserver(()=>{if(W===c.clientWidth)return;W=c.width=c.clientWidth;H=c.height=c.clientHeight;start()});ro.observe(c);seen(c,s=>vis=s);
+setInterval(()=>{if(!vis||calm||++idle>130)return;if(idle<8)return;g.globalCompositeOperation='source-over';g.globalAlpha=.03;g.fillStyle='#d9d3cf';g.fillRect(0,0,W,H)},150)}
+
+/* method */
+const M=[['Assess',1,'Start with where you are','A coach checks how you move, asks about old injuries and records your starting lifts. Nothing is guessed.',['Movement screen','Starting lifts','Goal agreed in writing']],
+['Plan',2,'Get a plan you can keep','Your week is built around your work hours. Three good sessions beat six you will miss.',['Weekly schedule','First class booked','Food basics']],
+['Train',3,'Put the work in','Strength on set days, kickboxing or ropes between them. Loads go up when your form says so.',['Three to four sessions a week','Loads logged each time','Form checked by a coach']],
+['Recover',8,'Back off so you can build','A lighter week, more steam and mobility. This is where the training you did settles in.',['Lighter loads','Steam and massage','Sleep check-in']],
+['Review',11,'Test it, then go again','Repeat the week 1 lifts, compare the numbers side by side and set the next twelve weeks.',['Same lifts, retested','Before and after compared','Next block planned']]];
+$('track').innerHTML=M.map((m,i)=>`<button data-i="${i}">${m[0]}</button>`).join('');
+const week=()=>{const w=+$('week').value;let k=0;M.forEach((m,i)=>{if(w>=m[1])k=i});const m=M[k];$('wk').textContent=w;$('mt').textContent=m[2];$('mp').textContent=m[3];$('ml').innerHTML=m[4].map(x=>`<li>${x}</li>`).join('');A('#track button').forEach((b,i)=>{b.classList.toggle('on',i<=k);i===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});$('week').setAttribute('aria-valuetext','Week '+w+', '+m[0])};
+$('week').oninput=week;$('track').onclick=e=>{const b=e.target.closest('button');if(b){$('week').value=M[b.dataset.i][1];week()}};week();
+
+/* before and after */
+const lifter=o=>{const n=o?1:0,s=n?74:56,by=n?92:330,arm=n?`M${500-s} 236L400 168 412 ${by}M${500+s} 236L600 168 588 ${by}`:`M${500-s} 230L${500-s-16} 286 ${500-s-12} ${by}M${500+s} 230L${500+s+16} 286 ${500+s+12} ${by}`,f=n?'#0c0a0a':'#171110';
+const pl=n?[[214,34,150],[254,26,150],[286,18,104]]:[[268,14,52]];
+return `<svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h1000v500H0z" fill="${n?'#a50a14':'#4a3e3b'}"/>${n?'<path d="M330 0h340l170 430H160z" fill="#e3131f"/>':'<path d="M330 0h340l170 430H160z" fill="#65544f"/>'}<path d="M0 430h1000v70H0z" fill="#0c0a0a"/><ellipse cx="500" cy="446" rx="190" ry="10" fill="#000"/>
+<path d="M${500-s} 222q${s-16}-26 ${s} -26t${s} 26l${n?-22:-14} 84h${-2*(s-(n?22:14))}z" fill="${f}"/><path d="M486 176h28v34h-28z" fill="${f}"/><ellipse cx="500" cy="158" rx="25" ry="31" fill="${f}"/>
+<path d="M${500-s+14} 290h${2*s-28}l2 56h${-s+20}l-8-14-8 14h${-s+20}z" fill="${f}"/><path d="M478 322L${n?456:466} 384 ${n?452:464} 436M522 322L${n?544:534} 384 ${n?548:536} 436" stroke="${f}" stroke-width="${n?42:32}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M${n?424:438} 446q4-20 26-20h16v20zM${n?576:562} 446q-4-20-26-20h-16v20z" fill="${f}"/><path d="${arm}" stroke="${f}" stroke-width="${n?32:21}" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M200 ${by-5}h600v10H200z" fill="#f3ece6"/>${pl.map(([x,w,h],i)=>`<rect x="${x}" y="${by-h/2}" width="${w}" height="${h}" rx="5" fill="${i%2?'#5a4b48':'#f3ece6'}"/><rect x="${1000-x-w}" y="${by-h/2}" width="${w}" height="${h}" rx="5" fill="${i%2?'#5a4b48':'#f3ece6'}"/>`).join('')}</svg>`};
+$('bf').innerHTML=lifter(0);$('af').innerHTML=lifter(1);$('cmp-o').oninput=e=>$('cmp').style.setProperty('--x',e.target.value+'%');
+[['fb','bf','Before'],['fa','af','After']].forEach(([i,o,n])=>$(i).onchange=e=>{const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;const m=new Image;m.alt=n+' photo you chose';m.src=URL.createObjectURL(f);$(o).replaceChildren(m);$('cmp').querySelector(n==='Before'?'.l':'.r').textContent=n});
+
+/* crowd by hour */
+const Hh=[35,70,88,80,52,34,24,20,18,20,26,40,68,94,90,62,30];
+const hr=i=>{const h=i+5,p=Hh[i];$('hrT').textContent=`${clock(h+':00')}: ${p<35?'quiet, take any rack':p<65?'steady, room to move':p<85?'busy, book your class ahead':'peak hour, expect to share'}`;A('#hrs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$('hrs').innerHTML=Hh.map((p,i)=>`<button aria-label="${clock(i+5+':00')}, about ${p} percent full"><i style="height:${p}%"></i></button>`).join('');A('#hrs button').forEach((b,i)=>b.onclick=()=>hr(i));hr(Math.max(0,Math.min(16,new Date().getHours()-5)));
+
+/* saved requests: this browser first, then the shared front desk */
+let items=get('as_items',[]),ref=null,ready=false;const live=()=>items.filter(x=>x.status!=='Cancelled');
+const linkState=()=>$('sync').textContent=ready?'The front desk can see these.':'Saved on this device only. The front desk cannot see them until you open the page signed in, with permission to contribute.';
+let q=Promise.resolve();const save=()=>{put('as_items',items);paint();if(!ref||!ready)return Promise.resolve(false);const d=JSON.parse(JSON.stringify(items));return q=q.catch(()=>{}).then(()=>ref.set({items:d})).then(()=>true,()=>{ready=false;linkState();return false})};
+const add=(o)=>{const i={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),status:'Requested',...o};items=[...items,i];return save()};
+const cancel=id=>{items=items.map(x=>x.id===id?{...x,status:'Cancelled'}:x);save()};
+
+/* timetable: day → [time, type, name, minutes, places, taken] */
+const am=[['06:00','Strength','Strength basics',60,14,9],['07:00','Yoga','Morning mobility',60,16,11],['08:00','CrossFit','CrossFit all levels',60,12,12]],pm=[['17:30','Zumba','Zumba',50,24,15],['18:30','Kickboxing','Kickboxing beginners',60,16,12],['19:30','Kickboxing','Kickboxing pads and bags',60,14,14],['20:30','Ropes and HIIT','Ropes and HIIT',45,12,7]];
+const alt=[['06:00','Ropes and HIIT','Sunrise ropes',45,12,5],['07:00','Kickboxing','Kickboxing beginners',60,16,8],['08:00','Yoga','Yoga for lifters',60,16,6],['17:30','CrossFit','CrossFit all levels',60,12,10],['18:30','Strength','Barbell club',60,14,13],['19:30','Zumba','Zumba',50,24,21],['20:30','Kickboxing','Kickboxing sparring drills',60,10,6]];
+const sun=[['07:30','Yoga','Slow Sunday yoga',75,18,10],['09:00','Kickboxing','Open bag hour',60,16,9],['10:30','CrossFit','Team workout',60,16,16]];
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});let day=new Date().getHours()>=20?1:0,type='All';
+$('days').innerHTML=days.map((d,i)=>`<button>${i?d.toLocaleDateString('en-IN',{weekday:'short'}):'Today'}<b>${d.getDate()}</b></button>`).join('');$('flt').innerHTML=['All',...T].map(t=>`<button data-t="${t}">${t}</button>`).join('');
+const sched=d=>d.getDay()===0?sun:d.getDay()%2?[...am,...pm]:alt;
+const list=()=>{const d=days[day],L=sched(d).filter(c=>type==='All'||c[1]===type);A('#days button').forEach((b,i)=>b.setAttribute('aria-pressed',i===day));A('#flt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===type));
+$('list').innerHTML=L.map(c=>{const key=iso(d)+' '+c[0]+' '+c[2],b=live().find(x=>x.key===key),wait=b&&b.wait,n=Math.min(c[4],c[5]+(b&&!wait?1:0)),full=c[5]>=c[4],[h,m]=c[0].split(':'),past=new Date(d).setHours(h,m)<Date.now();
+return `<div class="cls"><time>${clock(c[0])}</time><div><strong>${c[2]}</strong><small>${c[3]} minutes</small></div><div class="sp"><small>${full?'Full':c[4]-n+' of '+c[4]+' places left'}</small><div class="cap"><i style="width:${n/c[4]*100}%"></i></div></div>${b?`<button class="ghost" data-c="${esc(b.id)}">${wait?'Leave waitlist':'Cancel'}</button>`:past?'<button disabled>Started</button>':`<button data-k="${esc(key)}">${full?'Join waitlist':'Book'}</button>`}</div>`}).join('')||`<p>No ${esc(type)} on this day. <button class="ghost" id="nx" style="margin-left:10px">Find the next one</button></p>`;
+if($('nx'))$('nx').onclick=()=>{for(let i=1;i<8;i++){const j=(day+i)%7;if(sched(days[j]).some(c=>c[1]===type)){day=j;break}}list()}};
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){day=A('#days button').indexOf(b);list()}};$('flt').onclick=e=>{const b=e.target.closest('button');if(b){type=b.dataset.t;list()}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)cancel(b.dataset.c);if(b.dataset.k){const d=days[day],c=sched(d).find(c=>iso(d)+' '+c[0]+' '+c[2]===b.dataset.k),full=c[5]>=c[4];open({kind:'Class',title:c[2],when:nice(d)+', '+clock(c[0]),key:b.dataset.k,wait:full},full?'Join the waitlist':'Book this class')}};
+
+/* booking dialog */
+let cur=null;const phoneOk=p=>{const n=p.replace(/\D/g,'');return n.length>=10&&n.length<=13};
+const open=(o,h)=>{cur=o;$('bt').textContent=h;$('bd').textContent=o.title+(o.when?', '+o.when:'');$('bs').textContent=o.wait?'Join waitlist':o.kind==='Class'?'Confirm booking':'Send request';const w=get('as_who',{});$('bn').value=$('bn').value||w.name||'';$('bp').value=$('bp').value||w.phone||'';$('bf2').hidden=false;$('ok').hidden=true;$('be').hidden=true;$('bk').showModal()};
+$('bf2').onsubmit=async e=>{e.preventDefault();const name=$('bn').value.trim(),phone=$('bp').value.trim();if(!name||!phoneOk(phone)){$('be').textContent=name?'Enter a phone number with at least 10 digits.':'Enter your name.';$('be').hidden=false;return}$('bs').disabled=true;put('as_who',{name,phone});const o=cur,sent=await add({...o,name,phone});$('bs').disabled=false;$('bf2').hidden=true;$('ok').hidden=false;
+$('okp').textContent=(o.wait?'You are on the waitlist for ':o.kind==='Class'?'Booking requested: ':'Request made: ')+o.title+(o.when?', '+o.when:'')+'. '+(sent?'The front desk has it and will confirm.':'It is saved on this device only, so call or visit the front desk to confirm.');$('okb').focus()};
+$('okb').onclick=()=>{$('bk').close();$('my').showModal()};$('mine').onclick=()=>$('my').showModal();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-filter],[data-ask]');if(!b)return;if(b.dataset.ask)open({kind:'Session',title:b.dataset.ask,when:'time to be agreed'},'Request a session');else{type=b.dataset.filter;if(!sched(days[day]).some(c=>c[1]===type))day=Math.max(0,days.findIndex((d,i)=>i>=day&&sched(d).some(c=>c[1]===type)));list();$('timetable').scrollIntoView()}});
+$('form').onsubmit=async e=>{e.preventDefault();const name=$('vn').value.trim(),phone=$('vp').value.trim();if(!name||!phoneOk(phone)){$('fmsg').textContent=name?'Enter a phone number with at least 10 digits.':'Enter your name.';return}const note=$('vm').value.trim();const sent=await add({kind:'Visit',title:'Studio visit',when:'time to be agreed',note,name,phone});$('form').reset();$('fmsg').textContent=sent?'Thanks, '+name+'. The front desk has your number.':'Saved on this device only. Please call or walk in to set a time.'};
+
+/* plans */
+const R={1:2500,3:2300,4:2200,6:2000,12:1700},X=[['Kickboxing classes',900],['Steam bath',600],['Two massages a month',1400],['Eight personal training sessions a month',6000]];
+$('terms').innerHTML=Object.keys(R).map(m=>`<label><input type="radio" name="term" id="term${m}" value="${m}"${m==='3'?' checked':''}><b>${m}</b>${m==='1'?'month':'months'}</label>`).join('');$('adds').innerHTML=X.map((x,i)=>`<label><input type="checkbox" id="add${i}"${i<2?' checked':''}><span>${x[0]}</span><b>${rs(x[1])}/mo</b></label>`).join('');
+$('start').min=$('start').value=iso(new Date());let plan={};
+const price=()=>{const m=+A('[name=term]').find(r=>r.checked).value,on=X.filter((_,i)=>$('add'+i).checked),per=R[m]+on.reduce((s,x)=>s+x[1],0),[Y,Mo,Da]=($('start').value||iso(new Date())).split('-').map(Number),s=new Date(Y,Mo-1,Da),last=new Date(Y,Mo-1+m+1,0).getDate(),e=new Date(Y,Mo-1+m,Math.min(Da,last));if(Da<=last)e.setDate(e.getDate()-1);
+$('tot').textContent=rs(per*m);$('per').textContent=`${rs(per)} a month for ${m} ${m>1?'months':'month'}`;$('ds').textContent=nice(s);$('de').textContent=nice(e);$('inc').textContent=['Gym floor',...on.map(x=>x[0])].join(', ');plan={kind:'Plan',title:`${m}-month membership, ${rs(per*m)}`,when:nice(s)+' to '+nice(e),note:$('inc').textContent}};
+$('plans').addEventListener('input',price);price();$('getplan').onclick=()=>{price();if($('start').value<$('start').min){$('start').value=$('start').min;price()}open({...plan},'Request this plan')};
+
+/* lists */
+const paint=()=>{const L=live();$('cnt').textContent=L.length;$('mylist').innerHTML=L.length?[...L].reverse().map(x=>`<div class="it"><div><strong>${esc(x.title)}</strong>${esc(x.when)}<br><span class="st">${esc(x.wait&&x.status==='Requested'?'Waitlist':x.status)}</span></div><button class="ghost" data-c="${esc(x.id)}">Cancel</button></div>`).join(''):'<p>Nothing booked yet. Pick a class from the timetable to start.</p>';list()};
+$('mylist').onclick=e=>{const b=e.target.closest('[data-c]');if(b)cancel(b.dataset.c)};paint();linkState();
+
+/* front desk */
+let docs=[];const desk=()=>{const s=$('dq').value.trim().toLowerCase(),L=docs.flatMap(d=>(d.data().items||[]).map(x=>({...x,doc:d.id}))).filter(x=>[x.name,x.phone,x.title].join(' ').toLowerCase().includes(s)).sort((a,b)=>b.at-a.at);
+$('dlist').innerHTML=L.map(x=>`<div class="it"><div><strong>${esc(x.name)}, ${esc(x.phone)}</strong>${esc(x.kind)}: ${esc(x.title)}${x.wait?' (waitlist)':''}<br>${esc(x.when)}${x.note?'<br>'+esc(x.note):''}</div><select aria-label="Status for ${esc(x.name)}" data-d="${esc(x.doc)}" data-i="${esc(x.id)}">${['Requested','Confirmed','Done','Cancelled'].map(o=>`<option${o===x.status?' selected':''}>${o}</option>`).join('')}</select></div>`).join('')||'<p>No requests yet. New ones appear here as they arrive.</p>'};
+$('dq').oninput=desk;$('deskb').onclick=()=>{desk();$('desk').showModal()};
+(async()=>{try{if(!self.claude?.use)return;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;ref=db.doc('leads/'+id);let first=true;
+ref.onSnapshot(s=>{if(s.metadata?.fromCache)return;const r=s.exists?(s.data().items||[]):[],have=new Set(r.map(x=>x.id)),extra=first?items.filter(x=>!have.has(x.id)):[];ready=true;linkState();if(first){first=false;items=[...r,...extra].map(x=>({...x}));if(extra.length)save();else{put('as_items',items);paint()}}else{items=r.map(x=>({...x}));put('as_items',items);paint()}},()=>{ready=false;linkState()});
+if(await user.canEdit()){$('deskb').hidden=false;const col=db.collection('leads');col.onSnapshot(s=>{docs=s.docs;if(!$('dlist').contains(document.activeElement))desk()},()=>{});
+$('dlist').onchange=async e=>{const t=e.target;t.disabled=true;try{const r=db.doc('leads/'+t.dataset.d),s=await r.get();await r.set({items:(s.data().items||[]).map(x=>x.id===t.dataset.i?{...x,status:t.value}:x)})}catch{$('dlist').insertAdjacentHTML('afterbegin','<p role="alert">That change was not saved. Try again.</p>')}t.disabled=false;t.blur()}}}catch{}})();
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,NS=Math.PI/180;
+const sees=(el,f)=>new IntersectionObserver(e=>f(e[e.length-1].isIntersecting)).observe(el);
+
+/* headline letters and photo lean towards the pointer */
+$('h1').innerHTML=['Athletic','Studio'].map(w=>`<span aria-hidden="true" style="white-space:nowrap">${[...w].map(c=>`<span class="ch">${c}</span>`).join('')}</span>`).join('<br>');
+if(!calm){const hero=document.querySelector('.hero'),ch=[...document.querySelectorAll('.ch')];let box=[];const m=()=>{const h=hero.getBoundingClientRect();box=ch.map(c=>{c.style.transform='';const b=c.getBoundingClientRect();return[b.left-h.left+b.width/2,b.top-h.top+b.height/2]})};
+document.fonts?.ready.then(m);addEventListener('resize',m);m();ch.forEach(c=>c.style.transition='transform .22s ease-out');
+hero.onpointermove=e=>{const h=hero.getBoundingClientRect(),x=e.clientX-h.left,y=e.clientY-h.top;hero.style.setProperty('--px',(.5-x/h.width)*26+'px');hero.style.setProperty('--py',(.5-y/h.height)*16+'px');ch.forEach((c,i)=>{const d=Math.hypot(x-box[i][0],y-box[i][1]),k=Math.max(0,1-d/190);c.style.transform=k?`translateY(${-24*k}px) rotate(${(box[i][0]-x)*-.05*k}deg)`:''})};
+hero.onpointerleave=()=>ch.forEach(c=>c.style.transform='')}
+
+/* pointer label over things you can play with */
+{let tx=0,ty=0,x=0,y=0,raf=0;const c=$('cur'),map=[['#rope','Drag'],['.bagbox','Punch'],['#fog','Wipe'],['#cmp','Slide'],['#bend','Bend']];
+const go=()=>{x+=(tx-x)*.22;y+=(ty-y)*.22;c.style.transform=`translate(${x}px,${y}px)`;raf=c.classList.contains('on')?requestAnimationFrame(go):0};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const h=map.find(m=>e.target.closest?.(m[0]));tx=e.clientX+58;ty=e.clientY-50;if(h){$('curt').textContent=h[1];if(!c.classList.contains('on')){x=tx;y=ty}}c.classList.toggle('on',!!h);if(!raf)go()});document.documentElement.addEventListener('pointerleave',()=>c.classList.remove('on'));addEventListener('scroll',()=>c.classList.remove('on'),{passive:true})}
+
+/* the companion: runs while you scroll, lifts while you rest, and gets fitter all the way down */
+{const g=$('guy'),bar=$('track2').children[0],day=$('track2').children[1],SK='#c98a5c',SD='#9c6038',DK='#15100f',R='#e3131f',B='#f3ece6';
+let W=0,H=0,max=1,p=0,ph=0,mix=1,dir=1,ls=scrollY,lt=0,raf=0,clock=0,kit=0,pop=1,still=9,fin=0;
+const mixp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],f1=n=>n.toFixed(1),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ik=(a,b,l,d)=>{let x=b[0]-a[0],y=b[1]-a[1],n=Math.hypot(x,y)||1,m=Math.min(n,l*2-.4);x*=m/n;y*=m/n;const h=Math.sqrt(l*l-m*m/4)*d;return[[a[0]+x/2+y/m*h,a[1]+y/2-x/m*h],[a[0]+x,a[1]+y]]};
+/* f: 0 = day one, 1 = abs. rest: 0 running, 1 standing. flex: final pose */
+const pose=(f,rest,flex)=>{const fat=1-f,L=43,sx=18+9*f;
+ const run=[0,1].map(i=>{const q=ph+i*Math.PI,a=.68*Math.sin(q)+.16,k=.28+1.25*Math.max(0,Math.cos(q)),kn=[L*Math.sin(a),L*Math.cos(a)];return[kn,[kn[0]+L*Math.sin(a-k),kn[1]+L*Math.cos(a-k)],a-k]});
+ const low=Math.max(run[0][1][1],run[1][1][1]),hr=-low-6-3*Math.abs(Math.sin(ph)),press=.5-.5*Math.cos(clock*(1.9+f*.9)),dip=flex?0:4*(1-press),hs=-L*2-6+dip+1.5+fat*.8*Math.sin(clock*3),hip=hr+(hs-hr)*rest;
+ const legs=[0,1].map(i=>{const s=i?1:-1,o=[s*(9+3*fat),0],ft=[s*(15+4*fat),-6-hs],st=ik(o,ft,L,s);return{o:mixp([s*3,0],o,rest),k:mixp(run[i][0],st[0],rest),f:mixp(run[i][1],st[1],rest),t:run[i][2]*(1-rest)}});
+ const arms=[0,1].map(i=>{const s=i?1:-1,q=ph+(1-i)*Math.PI,u=.95*Math.sin(q)-.1,S=[s*sx,-55],e=[S[0]+29*Math.sin(u),S[1]+29*Math.cos(u)],h=[e[0]+27*Math.sin(u+1.65),e[1]+27*Math.cos(u+1.65)];
+  let st;if(flex){const w=Math.sin(clock*3.2)*2;st=[[S[0]+s*28,S[1]-4+w],[S[0]+s*17,S[1]-33+w]]}else st=ik(S,[s*(sx+13),-60-50*press],29,-s);return{S,e:mixp(e,st[0],rest),h:mixp(h,st[1],rest)}});return{hip,legs,arms,press,sx,fat}};
+const paint=(f,rest,flex)=>{const P=pose(f,rest,flex),{hip,legs,arms,sx,fat}=P,run=1-rest,jig=fat*3.2*Math.sin(ph*2)*run,mus=clamp((f-.3)/.7);
+ const pl=(q,w,c,o)=>`<path d="M${q.map(v=>f1(v[0])+' '+f1(v[1])).join('L')}" fill="none" stroke="${o?B:c}" stroke-width="${f1(w+(o?11:0))}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const wl=-(14+(14+10*rest)*fat),wr=14+(24+7*run)*fat+jig,hl=-(14+8*fat),hr=14+8*fat,by=-19+5*fat+jig*.5,tor=`M${-sx} -61C${-sx-3} -42 ${wl} -38 ${wl} ${by}S${hl} 3 ${hl} 8L${hr} 8C${hr+5*fat} 5 ${wr} 3 ${wr} ${by}S${sx+3} -42 ${sx} -61Q0 -70 ${-sx} -61Z`;
+ const leg=(l,i,o)=>pl([l.o,l.k,l.f],15+7*fat+2*mus,i?SK:SD,o)+pl([l.o,mixp(l.o,l.k,.78)],23+10*fat,i?'#2c2322':DK,o)+`<g transform="translate(${f1(l.f[0])} ${f1(l.f[1])}) rotate(${f1(-l.t*57)})"><path d="M-8-5h9q4 6 14 7 4 5 0 6H-9z" fill="${o?B:i?R:'#a50a14'}" stroke="${o?B:'#fff'}" stroke-width="${o?9:1.5}" stroke-linejoin="round"/></g>`;
+ const arm=(a,i,o)=>{const c=i?SK:SD,up=[(a.S[0]+a.e[0])/2,(a.S[1]+a.e[1])/2],an=Math.atan2(a.e[1]-a.S[1],a.e[0]-a.S[0])*57.3;return pl([a.S,a.e],14+5*fat+2*mus,c,o)+pl([a.e,a.h],11+4*fat+2*mus,c,o)+(o?'':`<ellipse cx="${f1(up[0])}" cy="${f1(up[1]-(flex?3:0))}" rx="13" ry="${f1((flex?12:7+2.6*mus))}" fill="${c}" opacity="${mus>.05?1:0}" transform="rotate(${f1(an)} ${f1(up[0])} ${f1(up[1])})"/><circle cx="${f1(a.h[0])}" cy="${f1(a.h[1])}" r="7.5" fill="${c}"/>`)+(kit===0?pl([a.S,mixp(a.S,a.e,.62)],21+6*fat,i?R:'#a50a14',o):'')};
+ const hx=run*5,hy=-88,rx=15+6*fat,look=run*4;
+ const body=o=>{const st=o?`stroke="${B}" stroke-width="11" stroke-linejoin="round" fill="${B}"`:'';
+  let t=arm(arms[0],0,o)+leg(legs[0],0,o)+leg(legs[1],1,o)+pl([[0,-60],[hx*.7,-74]],15+5*fat,SD,o)+`<path d="${tor}" ${st||`fill="${SK}"`}/>`;
+  if(!o){const c=run*3;
+   if(kit===2){const k=clamp((f-.7)/.25);t+=`<path d="M${-sx+5} -47q${sx*.42+c} 13 ${sx-6+c} 4q${sx*.42} 9 ${sx-6-c} -5" fill="none" stroke="${SD}" stroke-width="2.6" stroke-linecap="round"/><g opacity="${f1(.25+.75*k)}">`+[-34,-23.5,-13].map((y,j)=>[-1,1].map(s=>`<rect x="${f1(c+(s<0?-11.5+j:.8))}" y="${y}" width="${f1(10.7-j)}" height="9.300" rx="2.6" fill="#d59a69" stroke="#8a5230" stroke-width="1.8"/>`).join('')).join('')+`<path d="M${wl+3} -30l6 6M${wl+3} -20l6 6M${wr-3} -30l-6 6M${wr-3} -20l-6 6" stroke="${SD}" stroke-width="2" stroke-linecap="round"/></g>`}
+   else{const hem=kit===0?-6+fat*-2:2;t+=`<clipPath id="shc"><path d="M-70-75H70V${hem}Q0 ${hem+9*fat} -70 ${hem}Z"/></clipPath><path d="${tor}" fill="${kit?'#2c2322':R}" clip-path="url(#shc)"/>`;t+=kit?`<path d="M-9-66q9 15 18 0z" fill="${SK}"/><path d="M${-sx+6} -46q${sx-6} 12 ${2*sx-12} 0" fill="none" stroke="#5a4b48" stroke-width="2.5"/>`:`<path d="M-7-65q7 7 14 0" fill="none" stroke="#a50a14" stroke-width="3"/><path d="M${f1(wr*.1)} -3q3 3 6 0" stroke="${SD}" stroke-width="2" fill="none"/>`}
+   t+=`<path d="M${hl} 0Q0 ${5+4*fat} ${hr} 0L${hr+1} 13Q0 17 ${hl-1} 13Z" fill="#2c2322"/><path d="M${hl} 1Q0 ${6+4*fat} ${hr} 1" fill="none" stroke="${B}" stroke-width="2.5"/>`}
+  t+=`<g transform="translate(${f1(hx)} ${hy}) rotate(${f1(run*5)})"><ellipse rx="${f1(rx)}" ry="18.5" ${st||`fill="${SK}"`}/>`;
+  if(!o)t+=`<path d="M${f1(-rx-.5)} -2Q${f1(-rx-2)} -23 1 -23T${f1(rx+.5)} -4Q9 -12 -4 -11T${f1(-rx-.5)} -2Z" fill="${DK}"/><path d="M${f1(-rx)} -8Q0 -14 ${f1(rx)} -8" fill="none" stroke="${R}" stroke-width="5"/><circle cx="${look-5}" cy="0" r="2.1" fill="${DK}"/><circle cx="${look+5.5}" cy="0" r="2.1" fill="${DK}"/>`+(run>.5&&f<.45?`<ellipse cx="${look+.5}" cy="9" rx="3.6" ry="4.2" fill="#6e2413"/>`:`<path d="M${look-5} 7q5.500 6 11 0" fill="${mus>.6?'#fff':'none'}" stroke="#6e2413" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`);
+  return t+'</g>'+arm(arms[1],1,o)};
+ let bell='';if(!flex&&rest>.75){const y=(arms[0].h[1]+arms[1].h[1])/2,z=(rest-.75)*4,n=1+Math.floor(f*2.99),D=[];for(let i=0;i<n;i++)D.push([58+i*8,(13+9*f)-(i*3)]);bell=o=>`<g transform="translate(0 ${f1(y)}) scale(${f1(z)} 1)"><path d="M-${64+n*8} 0H${64+n*8}" stroke="${o?B:'#85706c'}" stroke-width="${o?11:5}" stroke-linecap="round"/>`+D.map(([x,h],i)=>[-1,1].map(s=>`<rect x="${s<0?-x-7:x}" y="${f1(-h)}" width="7" height="${f1(h*2)}" rx="2" fill="${o?B:i%2?'#4a3e3b':R}" ${o?`stroke="${B}" stroke-width="7"`:''}/>`).join('')).join('')+'</g>'}
+ let fx='';if(run>.4&&f<.55)for(let i=0;i<3;i++){const q=(clock*1.5+i/3)%1;fx+=`<path d="M0-5q5 7 0 9-5-2 0-9" fill="#8fd3f0" stroke="#0c0a0a" stroke-width="1" opacity="${f1((1-q)*(1-f*1.6))}" transform="translate(${f1(-20-q*26-i*4)} ${f1(hip-96-i*9+q*q*34)})"/>`}
+ if(pop<1||flex){const q=flex?(clock*.7)%1:pop;for(let i=0;i<8;i++){const a=i*Math.PI/4+.3,d=62+q*32;fx+=`<path d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2z" fill="${i%2?'#fff':R}" stroke="#0c0a0a" stroke-width="1" opacity="${f1(1-q)}" transform="translate(${f1(Math.cos(a)*d)} ${f1(hip-45+Math.sin(a)*d)}) scale(1.3)"/>`}}
+ const lean=run*(7+3*f);g.innerHTML=`<g transform="scale(${dir} 1)"><g transform="translate(0 ${f1(hip)}) rotate(${f1(lean)})">${body(1)}${bell?bell(1):''}${body(0)}${bell?bell(0):''}</g>${fx}</g>`};
+const size=()=>{W=document.documentElement.clientWidth;H=innerHeight;max=Math.max(1,document.documentElement.scrollHeight-H);wake()};
+const place=()=>{const w=g.clientWidth||110,s=scrollY,e=clamp(s/(H*.5)),x=-w*1.2+(w*1.2+6+p*(W-w-12))*(e*e*(3-2*e));g.style.transform=`translate3d(${x}px,0,0) scale(${1+.45*fin})`;bar.style.transform=`scaleX(${clamp((x+w/2)/W)})`;day.textContent='Day '+Math.max(1,Math.round(p*365));day.style.transform=`translateX(${clamp(x+w/2-24,8,W-64)}px)`;$('track2').style.opacity=e;g.box=[x,x+w]};
+const look=()=>{const n=p<.36?0:p<.66?1:2;if(n!==kit){kit=n;pop=0}};
+const loop=t=>{const dt=Math.min(.05,(t-lt)/1000||.016);lt=t;clock+=dt;const d=scrollY-ls;ls=scrollY;const v=Math.abs(d)/dt;if(v>25){still=0;if(Math.abs(d)>1)dir=d>0?1:-1}else still+=dt;
+ const rest=still>.28;mix+=((rest?1:0)-mix)*(1-Math.exp(-dt*9));if(mix>.6)dir=1;p+=(clamp(scrollY/max)-p)*(1-Math.exp(-dt*6));ph+=dt*(1-mix)*(9+Math.min(8,v*.004));if(pop<1)pop=Math.min(1,pop+dt*1.7);fin+=((p>.975&&rest?1:0)-fin)*(1-Math.exp(-dt*5));look();place();if(scrollY>4)paint(clamp(p*1.06),mix,p>.975&&mix>.5);raf=document.hidden||scrollY<5?0:requestAnimationFrame(loop)};
+const wake=()=>{if(calm){p=clamp(scrollY/max);look();place();clock=1;paint(clamp(p*1.06),1,p>.975)}else if(!raf){lt=0;raf=requestAnimationFrame(loop)}};
+addEventListener('scroll',wake,{passive:true});document.addEventListener('visibilitychange',wake);addEventListener('resize',size);
+/* step aside when the pointer or a form field needs the space */
+addEventListener('pointermove',e=>g.classList.toggle('dim',e.pointerType==='mouse'&&!!g.box&&e.clientX>g.box[0]&&e.clientX<g.box[1]&&e.clientY>H-g.clientHeight-20));
+const hide=v=>{g.style.visibility=v?'hidden':'';$('track2').style.visibility=v?'hidden':''};addEventListener('focusin',e=>hide(innerWidth<700&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&!/range|radio|checkbox/.test(e.target.type)));addEventListener('focusout',()=>hide(false));
+const ro=new ResizeObserver(size);ro.observe(document.querySelector('main'))}
+
+/* the athlete: two-bone limbs solved between key poses.
+   pose: hipX,hipY,lean, far foot, near foot, far hand, near hand, beats */
+{const F=[178,262,214,262],K=[
+[[200,164,0,...F,226,104,224,104,1],[176,214,20,...F,226,150,224,150,1.1],[200,164,0,...F,226,104,224,104,.6],[200,162,0,...F,204,26,202,26,1]],
+[[176,168,7,150,262,212,262,214,88,206,92,.7],[186,168,12,150,262,216,262,216,90,274,98,.35],[178,168,7,150,262,212,262,214,88,206,92,.45],[188,168,14,152,262,214,262,276,104,220,94,.35],[178,168,5,150,262,212,262,214,88,206,92,.7],[182,164,-26,176,262,278,112,176,90,128,130,.5]],
+[[176,184,30,150,262,206,262,262,86,262,168,.42],[176,188,30,150,262,206,262,262,168,262,86,.42]],
+[[164,190,66,172,262,218,262,186,214,188,214,1],[200,162,-5,176,262,216,262,264,92,264,94,1]],
+[[196,204,0,106,262,258,262,126,134,266,134,2.6],[196,204,-22,106,262,258,262,122,196,196,72,2.4],[200,160,0,200,262,212,206,199,22,201,22,2.8]],
+[[184,166,-11,166,262,224,252,128,50,226,146,.6],[200,176,0,180,262,220,262,160,124,240,124,.4],[216,166,11,176,252,234,262,174,146,272,50,.6],[200,176,0,180,262,220,262,160,124,240,124,.4]],
+[[196,162,0,190,262,204,262,190,162,206,162,1],[196,208,3,122,256,248,262,234,136,232,138,1.3]],
+[[158,202,-6,196,262,206,262,200,190,206,192,2.4],[158,202,3,196,262,206,262,202,190,208,192,2.4]]];
+let k=0,u=0,seg=0,reps=0,vis=1,raf=0,last=0,clock=0,sw=0,sv=0;
+const ik=(a,b,l,dir)=>{let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;const m=Math.min(d,l*2-.5);dx*=m/d;dy*=m/d;const h=Math.sqrt(l*l-m*m/4)*dir;return[[a[0]+dx/2+dy/m*h,a[1]+dy/2-dx/m*h],[a[0]+dx,a[1]+dy]]};
+const ln=(p,w,c)=>`<path d="M${p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const draw=()=>{const svg=$('rig');if(!svg)return;const S=K[k],a=S[seg],b=S[(seg+1)%S.length],e=u*u*(3-2*u),p=a.map((v,i)=>v+(b[i]-v)*e),hip=[p[0],p[1]],sh=[hip[0]+70*Math.sin(p[2]*NS),hip[1]-70*Math.cos(p[2]*NS)],hd=[sh[0]+30*Math.sin(p[2]*.7*NS),sh[1]-30*Math.cos(p[2]*.7*NS)];
+const fl=ik(hip,[p[3],p[4]],50,1),fr=ik(hip,[p[5],p[6]],50,1),al=ik(sh,[p[7],p[8]],36,k===4||k===5?1:-1),ar=ik(sh,[p[9],p[10]],36,-1),A='#8f7f79',B='#f3ece6',R='#e3131f',hL=al[1],hR=ar[1];
+const leg=(o,c,q)=>ln([hip,o[0],o[1]],19,c)+ln([hip,[hip[0]+(o[0][0]-hip[0])*.72,hip[1]+(o[0][1]-hip[1])*.72]],25,q)+ln([[o[1][0]-2,o[1][1]+4],[o[1][0]+13,o[1][1]+4]],11,c===B?R:'#a50a14'),arm=(o,c)=>ln([sh,o[0],o[1]],14,c);
+let bk='',ft='';
+if(k===1){const hitn=[1,3,5].includes(seg)&&u<.15;if(hitn&&!calm)sv+=.5;bk=`<g transform="rotate(${-sw.toFixed(1)} 316 0)"><path d="M316 0v34" stroke="#85706c" stroke-width="5"/><path d="M294 34h44v178q-22 14-44 0z" fill="#a50a14"/><path d="M294 34h12v182q-7-1-12-4z" fill="${R}"/><path d="M294 92h44v10h-44z" fill="${B}"/></g>`;ft=[hL,hR].map(h=>`<circle cx="${h[0]}" cy="${h[1]}" r="13" fill="${R}" stroke="${B}" stroke-width="2.5"/>`).join('')}
+if(k===2)[[hL,0],[hR,Math.PI]].forEach(([h,f],j)=>{let d='';for(let i=0;i<=26;i++){const q=i/26;d+=(i?'L':'M')+(h[0]+(410-h[0])*q).toFixed(1)+' '+(h[1]+(258-h[1])*Math.min(1,q*1.25)-Math.sin(i*.62-clock*7.5+f)*24*q**.3*(1-q)).toFixed(1)}const o=`<path d="${d}" fill="none" stroke="${j?'#85706c':'#5a4b48'}" stroke-width="11" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${R}" stroke-width="11" stroke-dasharray="4 13"/>`;j?ft+=o:bk+=o});
+if(k===0)ft=`<circle cx="${hR[0]+4}" cy="${hR[1]}" r="36" fill="${R}"/><circle cx="${hR[0]+4}" cy="${hR[1]}" r="28" fill="none" stroke="#ff6a70" stroke-width="3"/><circle cx="${hR[0]+4}" cy="${hR[1]}" r="8" fill="${B}"/>`;
+if(k===3){const an=Math.atan2(hR[1]-sh[1],hR[0]-sh[0])/NS-90;ft=`<g transform="translate(${hR[0]} ${hR[1]}) rotate(${an})"><path d="M-10 14V4q0-10 10-10t10 10v10" fill="none" stroke="#bdb1aa" stroke-width="6"/><circle cy="27" r="18" fill="${R}"/></g>`}
+if(k===6)ft=[hL,hR].map(h=>`<g transform="translate(${h[0]} ${h[1]})"><path d="M-14 0h28" stroke="#bdb1aa" stroke-width="6"/><path d="M-21-9h9V9h-9zM12-9h9V9h-9z" fill="${R}"/></g>`).join('');
+if(k===7){bk=`<path d="M70 214h150v13H70z" fill="#c98952"/><path d="M84 227h13v43H84zM192 227h13v43h-13z" fill="#7c4a22"/>`;for(let i=0;i<7;i++){const q=(clock*.16+i/7)%1,x=70+i*46+Math.sin(clock+i*2)*8;ft+=`<path d="M${x} ${262-q*230}q-16-17 0-34t0-34" fill="none" stroke="${B}" stroke-width="8" stroke-linecap="round" opacity="${(Math.sin(q*Math.PI)*.42).toFixed(2)}"/>`}}
+if(k===5)for(let i=0;i<4;i++){const q=(clock*.5+i/4)%1;ft+=`<g transform="translate(${i%2?330+Math.sin(clock*2+i)*14:62+Math.sin(clock*2+i)*14} ${210-q*170})" opacity="${Math.sin(q*Math.PI).toFixed(2)}"><path d="M6 0v-30l16 6" fill="none" stroke="${R}" stroke-width="5"/><ellipse rx="8" ry="6" fill="${R}"/></g>`}
+svg.innerHTML=`<path d="M0 272h400v18H0z" fill="#2b2221"/><ellipse cx="${hip[0]}" cy="275" rx="74" ry="5" fill="#0c0a0a"/>`+bk+arm(al,A)+leg(fl,A,'#5a0a10')+ln([[hip[0],hip[1]-6],sh],33,'#4a3e3b')+ln([[hip[0],hip[1]-2],[hip[0],hip[1]]],31,R)+leg(fr,B,R)+ln([sh,hd],13,B)+`<ellipse cx="${hd[0]}" cy="${hd[1]}" rx="16" ry="19" fill="${B}" transform="rotate(${p[2]*.7} ${hd[0]} ${hd[1]})"/><path d="M${hd[0]-16} ${hd[1]-5}h32" stroke="${R}" stroke-width="6"/>`+arm(ar,B)+ft};
+const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0)*(+($('tempo')?.value??100)/100);last=t;clock+=dt;sv=(sv-sw*.06)*.94;sw+=sv;u+=dt/(K[k][seg][11]*.62);if(u>=1){u=0;seg++;if(seg>=K[k].length){seg=0;$('reps').textContent=++reps}}draw();raf=vis?requestAnimationFrame(loop):0};
+const set=i=>{k=i;u=seg=reps=sw=sv=0;draw();if(!calm&&!raf)raf=requestAnimationFrame(loop)};
+addEventListener('disc',e=>set(e.detail));sees($('dp'),v=>{vis=v;if(v&&!raf&&!calm){last=performance.now();raf=requestAnimationFrame(loop)}});set(0)}
+
+/* running text that bends to the pointer and speeds up with the scroll */
+{const el=$('bend'),svg=el.firstElementChild,tp=$('btp'),one='Strength   Kickboxing   Steam bath   CrossFit   Massage   Yoga   ';let W=0,H=0,seg=1,off=0,x=.5,y=0,tx=.5,ty=0,vy=0,vis=0,raf=0,ls=scrollY,sp=1;tp.parentNode.style.whiteSpace='pre';tp.textContent=one.repeat(6);
+const line=()=>{const m=H*.66;$('bp1').setAttribute('d',`M-300 ${m}C${W*x-W*.32} ${m} ${W*x-W*.16} ${m+y} ${W*x} ${m+y}S${W*x+W*.32} ${m} ${W+900} ${m}`)};
+const size=()=>{W=svg.clientWidth;H=svg.clientHeight;const l=tp.parentNode.getComputedTextLength();$('bp1').setAttribute('d',`M-300 100H60000`);seg=(tp.parentNode.getComputedTextLength()||l)/6||800;line()};
+const loop=()=>{const d=scrollY-ls;ls=scrollY;sp+=(1.6+Math.min(16,Math.abs(d)*.35)-sp)*.08;off=(off+sp*(d<0?-1:1)+seg)%seg;x+=(tx-x)*.1;vy=(vy+(ty-y)*.07)*.84;y+=vy;line();tp.setAttribute('startOffset',-off);raf=vis?requestAnimationFrame(loop):0};
+el.onpointermove=e=>{const b=el.getBoundingClientRect();tx=(e.clientX-b.left)/W;ty=Math.max(-H*.36,Math.min(H*.3,(e.clientY-b.top-H*.5)*.95))};el.onpointerleave=()=>ty=0;
+const ro=new ResizeObserver(size);ro.observe(svg);document.fonts?.ready.then(size);sees(el,v=>{vis=v;if(v&&!raf&&!calm)raf=requestAnimationFrame(loop)})}
+
+/* membership card tilts; comparison sweeps once when it arrives */
+if(!calm){const c=document.querySelector('.card');c.onpointermove=e=>{if(e.pointerType!=='mouse')return;const b=c.getBoundingClientRect();c.style.transform=`perspective(1000px) rotateY(${((e.clientX-b.left)/b.width-.5)*9}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*7}deg)`};c.onpointerleave=()=>c.style.transform='';
+const cmp=$('cmp'),io=new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting)return;io.disconnect();let t0,stop=0;cmp.addEventListener('pointerdown',()=>stop=1,{once:true});cmp.addEventListener('input',()=>stop=1,{once:true});const f=t=>{t0??=t;const q=Math.min(1,(t-t0)/1900);if(stop)return;const x=50+42*Math.sin(q*Math.PI*2)*(1-q*.3);cmp.style.setProperty('--x',x+'%');$('cmp-o').value=x;if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5});io.observe(cmp)}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

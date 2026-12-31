@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =====================================================================
+   Athletic Studio Theme (scoped to .studio-admin so other pages stay intact)
+   Matches src/index.html: black floor, red tube light, bone chalk.
+   ===================================================================== */
+.studio-admin {
+  color-scheme: dark;
+  --k: #0c0a0a;
+  --k2: #191515;
+  --line: #3b3232;
+  --red: #e3131f;
+  --deep: #a50a14;
+  --bone: #f3ece6;
+  --dim: #bdb1aa;
+  --big: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+
+  background-color: var(--k);
+  color: var(--bone);
+  font-family: "Sofia Sans", system-ui, sans-serif;
+}
+
+.studio-admin .font-display {
+  font-family: var(--big);
+  letter-spacing: 0.01em;
+}
+
+.studio-admin h1,
+.studio-admin h2,
+.studio-admin h3 {
+  font-family: var(--big);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+
+.studio-admin ::-webkit-scrollbar-track {
+  background: var(--k);
+}
+.studio-admin ::-webkit-scrollbar-thumb {
+  background: var(--line);
+}
+.studio-admin ::-webkit-scrollbar-thumb:hover {
+  background: #5a4b48;
+}
+
+/* Override light-mode Tailwind utilities inside Admin sub-views */
+.studio-admin main .bg-white,
+.studio-admin main .bg-white\/90 {
+  background-color: var(--k2);
+}
+.studio-admin main .bg-slate-50,
+.studio-admin main .bg-slate-50\/60,
+.studio-admin main .bg-slate-50\/70,
+.studio-admin main .bg-slate-100,
+.studio-admin main .bg-slate-100\/70 {
+  background-color: #120f0f;
+}
+.studio-admin main .bg-slate-200 {
+  background-color: #262020;
+}
+.studio-admin main .bg-slate-900 {
+  background-color: var(--bone);
+  color: #171211;
+}
+.studio-admin main .bg-slate-900.text-white,
+.studio-admin main .bg-slate-900 .text-white {
+  color: #171211;
+}
+.studio-admin main .bg-slate-950 {
+  background-color: #080606;
+}
+
+/* Borders */
+.studio-admin main .border-slate-100,
+.studio-admin main .border-slate-200,
+.studio-admin main .border-slate-200\/80,
+.studio-admin main .border-slate-300 {
+  border-color: var(--line);
+}
+.studio-admin main .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.studio-admin main .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--line);
+}
+
+/* Typography */
+.studio-admin main .text-slate-900,
+.studio-admin main .text-slate-800 {
+  color: var(--bone);
+}
+.studio-admin main .text-slate-700,
+.studio-admin main .text-slate-600 {
+  color: #d7cdc6;
+}
+.studio-admin main .text-slate-500,
+.studio-admin main .text-slate-400 {
+  color: var(--dim);
+}
+
+/* Brand accent remap: emerald -> Athletic Studio red / chalk */
+.studio-admin main .bg-emerald-600,
+.studio-admin main .bg-emerald-500 {
+  background-color: var(--red);
+  color: #fff;
+}
+.studio-admin main .hover\:bg-emerald-700:hover,
+.studio-admin main .hover\:bg-emerald-600:hover,
+.studio-admin main .hover\:bg-emerald-500:hover {
+  background-color: #c10d18;
+  color: #fff;
+}
+.studio-admin main .bg-emerald-50,
+.studio-admin main .bg-emerald-50\/40,
+.studio-admin main .bg-emerald-50\/60,
+.studio-admin main .bg-emerald-100 {
+  background-color: rgba(227, 19, 31, 0.14);
+}
+.studio-admin main .border-emerald-200,
+.studio-admin main .border-emerald-300,
+.studio-admin main .border-emerald-400,
+.studio-admin main .border-emerald-500 {
+  border-color: rgba(227, 19, 31, 0.55);
+}
+.studio-admin main .text-emerald-600,
+.studio-admin main .text-emerald-700,
+.studio-admin main .text-emerald-800 {
+  color: #ff6a70;
+}
+
+/* Status pills inside dark surfaces */
+.studio-admin main .bg-rose-50,
+.studio-admin main .bg-rose-100 {
+  background-color: rgba(227, 19, 31, 0.18);
+}
+.studio-admin main .border-rose-200,
+.studio-admin main .border-rose-300 {
+  border-color: rgba(227, 19, 31, 0.55);
+}
+.studio-admin main .text-rose-700,
+.studio-admin main .text-rose-800,
+.studio-admin main .text-rose-900 {
+  color: #ffb4b8;
+}
+
+.studio-admin main .bg-amber-50,
+.studio-admin main .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+.studio-admin main .border-amber-200,
+.studio-admin main .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+.studio-admin main .text-amber-700,
+.studio-admin main .text-amber-800,
+.studio-admin main .text-amber-900 {
+  color: #fcd34d;
+}
+
+.studio-admin main .bg-sky-50,
+.studio-admin main .bg-blue-50,
+.studio-admin main .bg-indigo-50 {
+  background-color: rgba(243, 236, 230, 0.08);
+}
+.studio-admin main .border-sky-200,
+.studio-admin main .border-blue-200,
+.studio-admin main .border-indigo-200 {
+  border-color: rgba(243, 236, 230, 0.25);
+}
+.studio-admin main .text-sky-700,
+.studio-admin main .text-blue-700,
+.studio-admin main .text-indigo-700 {
+  color: var(--bone);
+}
+
+/* Inputs, selects, textareas */
+.studio-admin main input,
+.studio-admin main select,
+.studio-admin main textarea {
+  background-color: var(--k);
+  color: var(--bone);
+  border-color: #75665f;
+}
+.studio-admin main input::placeholder,
+.studio-admin main textarea::placeholder {
+  color: #8f7f79;
+}
+.studio-admin main input:focus,
+.studio-admin main select:focus,
+.studio-admin main textarea:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+/* Hover rows & cards */
+.studio-admin main .hover\:bg-slate-50:hover,
+.studio-admin main .hover\:bg-slate-100:hover {
+  background-color: #241e1e;
+}
+.studio-admin main .hover\:border-emerald-300:hover,
+.studio-admin main .hover\:border-emerald-400:hover {
+  border-color: var(--red);
+}
+
+/* Modals stay dark & grounded */
+.studio-admin main .rounded-2xl {
+  border-radius: 6px;
+}
+.studio-admin main .rounded-xl {
+  border-radius: 4px;
+}
+.studio-admin main .shadow-sm,
+.studio-admin main .shadow-md,
+.studio-admin main .shadow-lg,
+.studio-admin main .shadow-xl {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Keep printed invoices crisp white paper */
+@media print {
+  .studio-admin,
+  .studio-admin main .bg-white,
+  .studio-admin main .bg-slate-50 {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
