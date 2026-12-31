@@ -10,16 +10,19 @@ import {
   CheckCircle2,
   X,
   Plus,
+  FileSpreadsheet,
 } from "lucide-react";
 import { useGym } from "@/lib/store";
 import { formatINR, getDaysRemaining, getStatusBadge, todayISO } from "@/lib/format";
 import { MembershipStatus, PaymentMode } from "@/lib/types";
+import { BulkMemberImportModal } from "@/components/admin/BulkMemberImportModal";
 
 export function MembersAndPackagesView({ subTab }: { subTab: "members" | "packages" }) {
   const { state, addMember, toggleFreezeMember, renewMember, addPackage } = useGym();
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<MembershipStatus | "all">("all");
   const [showAdd, setShowAdd] = useState(false);
+  const [bulkOpen, setBulkOpen] = useState(false);
 
   // Add Member state
   const [name, setName] = useState("");
@@ -226,12 +229,21 @@ export function MembersAndPackagesView({ subTab }: { subTab: "members" | "packag
           </select>
         </div>
 
-        <button
-          onClick={() => setShowAdd(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition shadow-sm"
-        >
-          <UserPlus className="h-4 w-4" /> Onboard New Member
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setBulkOpen(true)}
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-600 bg-white px-4 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 transition"
+          >
+            <FileSpreadsheet className="h-4 w-4" /> Bulk Import Excel
+          </button>
+          <button
+            onClick={() => setShowAdd(true)}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition shadow-sm"
+          >
+            <UserPlus className="h-4 w-4" /> Onboard New Member
+          </button>
+        </div>
       </div>
 
       {/* Members Table */}
@@ -434,6 +446,8 @@ export function MembersAndPackagesView({ subTab }: { subTab: "members" | "packag
           </form>
         </div>
       )}
+
+      <BulkMemberImportModal open={bulkOpen} onClose={() => setBulkOpen(false)} />
     </div>
   );
 }

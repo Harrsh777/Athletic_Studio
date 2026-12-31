@@ -17,11 +17,12 @@ import { ExpenseRecord, PaymentMode, PaymentRecord } from "@/lib/types";
 import { InvoiceModal } from "@/components/InvoiceModal";
 
 export function BillingAndPnLView({ subTab }: { subTab: "billing" | "pnl" }) {
-  const { state, logPayment, addExpense, waiveLateFee, applyDailyLateFeeCheck } = useGym();
+  const { state, user, logPayment, addExpense, waiveLateFee, applyDailyLateFeeCheck } = useGym();
   const [selectedInvoice, setSelectedInvoice] = useState<PaymentRecord | null>(null);
 
   // Payment form
-  const [payMemberId, setPayMemberId] = useState(state.members[0]?.id ?? "");
+  const [payMemberId, setPayMemberId] = useState("");
+  const activePayMemberId = payMemberId || state.members[0]?.id || "";
   const [payAmount, setPayAmount] = useState("2500");
   const [payMode, setPayMode] = useState<PaymentMode>("UPI");
   const [payPurpose, setPayPurpose] = useState("Pending Membership Dues");
@@ -68,15 +69,15 @@ export function BillingAndPnLView({ subTab }: { subTab: "billing" | "pnl" }) {
   const handleLogPayment = (e: React.FormEvent) => {
     e.preventDefault();
     const amt = Number(payAmount);
-    if (!payMemberId || !amt || amt <= 0) return;
+    if (!activePayMemberId || !amt || amt <= 0) return;
     logPayment({
-      memberId: payMemberId,
+      memberId: activePayMemberId,
       amount: amt,
       mode: payMode,
       purpose: payPurpose || "Membership Payment",
       reference: payRef,
       notes: payNotes,
-      loggedBy: "Vikram Rathore (Owner)",
+      loggedBy: user?.name || "Admin",
     });
     setPayRef("");
     setPayNotes("");
@@ -95,7 +96,7 @@ export function BillingAndPnLView({ subTab }: { subTab: "billing" | "pnl" }) {
       gstPaid: Number(expGst) || 0,
       mode: expMode,
       billRef: expRef || `BILL-${Math.floor(100 + Math.random() * 900)}`,
-      loggedBy: "Vikram Rathore (Owner)",
+      loggedBy: user?.name || "Admin",
     });
     setExpVendor("");
     setExpDesc("");
@@ -187,15 +188,20 @@ export function BillingAndPnLView({ subTab }: { subTab: "billing" | "pnl" }) {
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Member</label>
               <select
-                value={payMemberId}
+                value={activePayMemberId}
+                disabled={state.members.length === 0}
                 onChange={(e) => setPayMemberId(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none disabled:bg-slate-100"
               >
-                {state.members.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.name} ({m.code}) — Due: {formatINR(m.balanceDue + m.lateFee)}
-                  </option>
-                ))}
+                {state.members.length === 0 ? (
+                  <option value="">No members yet — add a member first</option>
+                ) : (
+                  state.members.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name} ({m.code}) — Due: {formatINR(m.balanceDue + m.lateFee)}
+                    </option>
+                  ))
+                )}
               </select>
             </div>
 
@@ -262,7 +268,8 @@ export function BillingAndPnLView({ subTab }: { subTab: "billing" | "pnl" }) {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-slate-900 py-2.5 text-sm font-semibold text-white hover:bg-emerald-600 transition"
+              disabled={!activePayMemberId}
+              className="w-full rounded-xl bg-slate-900 py-2.5 text-sm font-semibold text-white hover:bg-emerald-600 transition disabled:opacity-50"
             >
               Record Payment &amp; Sync to Portal
             </button>
@@ -378,7 +385,14 @@ export function BillingAndPnLView({ subTab }: { subTab: "billing" | "pnl" }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
-                {state.payments.map((p) => (
+                {state.payments.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="px-4 py-8 text-center text-xs text-slate-500">
+                      No payments recorded yet.
+                    </td>
+                  </tr>
+                ) : (
+                  state.payments.map((p) => (
                   <tr key={p.id} className="hover:bg-slate-50/70">
                     <td className="px-4 py-3 font-mono text-xs">
                       <div className="font-semibold text-slate-900">{p.receiptNo}</div>
@@ -406,7 +420,8 @@ export function BillingAndPnLView({ subTab }: { subTab: "billing" | "pnl" }) {
                       </button>
                     </td>
                   </tr>
-                ))}
+                ))
+                )}
               </tbody>
             </table>
           </div>
@@ -636,7 +651,14 @@ export function BillingAndPnLView({ subTab }: { subTab: "billing" | "pnl" }) {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
-              {state.expenses.map((exp) => (
+              {state.expenses.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="px-4 py-8 text-center text-xs text-slate-500">
+                    No expenses logged yet.
+                  </td>
+                </tr>
+              ) : (
+                state.expenses.map((exp) => (
                 <tr key={exp.id} className="hover:bg-slate-50/70">
                   <td className="px-4 py-3 text-slate-500">{exp.date}</td>
                   <td className="px-4 py-3">
@@ -656,7 +678,8 @@ export function BillingAndPnLView({ subTab }: { subTab: "billing" | "pnl" }) {
                   </td>
                   <td className="px-4 py-3 text-right text-slate-500">{formatINR(exp.gstPaid)}</td>
                 </tr>
-              ))}
+              ))
+              )}
             </tbody>
           </table>
         </div>

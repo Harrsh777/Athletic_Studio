@@ -84,6 +84,30 @@ export default function CustomerPortalPage() {
 
   const member =
     state.members.find((m) => m.id === user.memberId) ?? state.members[0];
+
+  if (!member) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-6 text-center">
+        <div className="max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm space-y-3">
+          <Dumbbell className="mx-auto h-10 w-10 text-emerald-600" />
+          <h1 className="text-lg font-bold text-slate-900">No Member Profile Yet</h1>
+          <p className="text-sm text-slate-500">
+            Your account is signed in, but no member record exists in the database yet. Ask your gym admin to onboard you in the Admin Dashboard.
+          </p>
+          <button
+            onClick={() => {
+              logout();
+              router.push("/");
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-600 transition"
+          >
+            <LogOut className="h-3.5 w-3.5" /> Sign Out
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   const memberPayments = state.payments.filter((p) => p.memberId === member.id);
   const memberAttendance = state.attendance.filter((a) => a.memberId === member.id);
   const badge = getStatusBadge(member.status);
@@ -575,7 +599,7 @@ export default function CustomerPortalPage() {
                   </div>
                   <button
                     onClick={() =>
-                      renewMember(member.id, pkg.id, "UPI", Math.round(pkg.price * 1.18))
+                      renewMember(member.id, pkg.id, "UPI", Math.round(pkg.price * (1 + pkg.gstPercent / 100)))
                     }
                     className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
                   >

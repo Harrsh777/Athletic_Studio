@@ -49,8 +49,8 @@ export function EmailInfraView() {
 
   const [subTab, setSubTab] = useState<"compose" | "outbox" | "smtp" | "rules">("compose");
   const [audience, setAudience] = useState<"single" | "active" | "expiring" | "dues">("single");
-  const [toEmail, setToEmail] = useState(state.members[0]?.email || "aarav@example.com");
-  const [toName, setToName] = useState(state.members[0]?.name || "Aarav Mehta");
+  const [toEmail, setToEmail] = useState(state.members[0]?.email || "");
+  const [toName, setToName] = useState(state.members[0]?.name || "");
   const [subject, setSubject] = useState(TEMPLATES[0].subject);
   const [body, setBody] = useState(TEMPLATES[0].body);
   const [type, setType] = useState<NotificationLog["type"]>("Expiry Reminder");
@@ -65,13 +65,13 @@ export function EmailInfraView() {
       secure: false,
       user: "",
       password: "",
-      fromName: "IronPulse Gym OS",
-      fromEmail: "noreply@ironpulsegym.in",
+      fromName: "Gym Management OS",
+      fromEmail: "",
       enabled: false,
     }
   );
   const [savingSmtp, setSavingSmtp] = useState(false);
-  const [testRecipient, setTestRecipient] = useState("admin@ironpulsegym.in");
+  const [testRecipient, setTestRecipient] = useState("");
 
   const emailLogs = state.notifications.filter((n) => n.channel === "Email");
   const sentCount = emailLogs.filter((n) => n.status === "sent" || n.status === "delivered").length;

@@ -18,7 +18,8 @@ export function AttendanceAndClassesView({
   subTab: "attendance" | "classes";
 }) {
   const { state, checkInMember, resolveAlert } = useGym();
-  const [selectedMemberId, setSelectedMemberId] = useState(state.members[0]?.id ?? "");
+  const [selectedMemberId, setSelectedMemberId] = useState("");
+  const activeMemberId = selectedMemberId || state.members[0]?.id || "";
 
   if (subTab === "classes") {
     return (
@@ -152,25 +153,32 @@ export function AttendanceAndClassesView({
 
           <div className="flex flex-wrap items-center gap-2">
             <select
-              value={selectedMemberId}
+              value={activeMemberId}
+              disabled={state.members.length === 0}
               onChange={(e) => setSelectedMemberId(e.target.value)}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm min-w-[210px]"
+              className="rounded-xl border border-slate-300 px-3 py-2 text-sm min-w-[210px] disabled:bg-slate-100"
             >
-              {state.members.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name} ({getStatusBadge(m.status).label})
-                </option>
-              ))}
+              {state.members.length === 0 ? (
+                <option value="">No members yet</option>
+              ) : (
+                state.members.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.name} ({getStatusBadge(m.status).label})
+                  </option>
+                ))
+              )}
             </select>
             <button
-              onClick={() => checkInMember(selectedMemberId, "Face Check-In", false)}
-              className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition"
+              disabled={!activeMemberId}
+              onClick={() => activeMemberId && checkInMember(activeMemberId, "Face Check-In", false)}
+              className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 transition disabled:opacity-50"
             >
               Simulate Face Scan
             </button>
             <button
-              onClick={() => checkInMember(selectedMemberId, "Manual Desk", true)}
-              className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
+              disabled={!activeMemberId}
+              onClick={() => activeMemberId && checkInMember(activeMemberId, "Manual Desk", true)}
+              className="rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition disabled:opacity-50"
             >
               Manual Override
             </button>
