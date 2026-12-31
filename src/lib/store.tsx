@@ -263,13 +263,19 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
     (payload) => {
       persist((prev) => {
         const pkg = prev.packages.find((p) => p.id === payload.packageId) ?? prev.packages[0];
-        const totalWithGst = Math.round(pkg.price * (1 + pkg.gstPercent / 100));
-        const gstAmount = totalWithGst - pkg.price;
-        const paid = Math.min(payload.initialPayment, totalWithGst);
+        const durationMonths = pkg ? pkg.durationMonths : 1;
+        const gstPercent = pkg ? pkg.gstPercent : 18;
+        const basePrice = pkg ? pkg.price : Math.round((payload.initialPayment || 0) / (1 + gstPercent / 100));
+        const totalWithGst = pkg
+          ? Math.round(pkg.price * (1 + pkg.gstPercent / 100))
+          : Math.max(0, Math.round(payload.initialPayment || 0));
+        const gstAmount = Math.max(0, totalWithGst - basePrice);
+        const paid = Math.min(Math.max(0, payload.initialPayment || 0), totalWithGst);
         const balanceDue = Math.max(0, totalWithGst - paid);
-        const expiryDate = addMonthsISO(payload.startDate, pkg.durationMonths);
+        const expiryDate = addMonthsISO(payload.startDate, durationMonths);
         const memberId = `mem-${Date.now()}`;
         const code = `IPF-${101 + prev.members.length}`;
+        const packageName = pkg ? pkg.name : "Custom Plan";
 
         const newMember: Member = {
           id: memberId,
@@ -286,8 +292,8 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
           kycDoc: payload.kycDoc || "ID Proof Pending",
           faceRegistered: payload.faceRegistered && payload.biometricConsent,
           biometricConsent: payload.biometricConsent,
-          packageId: pkg.id,
-          packageName: pkg.name,
+          packageId: pkg?.id ?? "",
+          packageName,
           startDate: payload.startDate,
           expiryDate,
           status: "active",
@@ -297,10 +303,10 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
           lateFee: 0,
           lateFeeWaived: false,
           daysAbsent: 0,
-          ptSessionsLeft: pkg.durationMonths >= 6 ? 2 : 0,
-          massageSessionsLeft: pkg.durationMonths >= 12 ? 2 : 0,
-          physioSessionsLeft: pkg.durationMonths >= 6 ? 1 : 0,
-          steamSessionsLeft: pkg.durationMonths >= 4 ? 2 : 0,
+          ptSessionsLeft: durationMonths >= 6 ? 2 : 0,
+          massageSessionsLeft: durationMonths >= 12 ? 2 : 0,
+          physioSessionsLeft: durationMonths >= 6 ? 1 : 0,
+          steamSessionsLeft: durationMonths >= 4 ? 2 : 0,
           notifyWhatsApp: true,
           notifySMS: true,
           notifyEmail: true,
@@ -316,13 +322,13 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
                 invoiceNo: invNo,
                 memberId,
                 memberName: payload.name,
-                purpose: `${pkg.name} (${balanceDue > 0 ? "Part Payment" : "Full"})`,
+                purpose: `${packageName} (${balanceDue > 0 ? "Part Payment" : "Full"})`,
                 amount: paid,
-                gstAmount: Math.round((paid / totalWithGst) * gstAmount),
+                gstAmount: totalWithGst > 0 ? Math.round((paid / totalWithGst) * gstAmount) : 0,
                 mode: payload.paymentMode,
                 reference: payload.reference || `${payload.paymentMode}-${Math.floor(1000 + Math.random() * 9000)}`,
                 date: todayISO(),
-                loggedBy: "Vikram Rathore",
+                loggedBy: user?.name || "Admin",
                 status: "completed" as const,
               },
               ...prev.payments,
@@ -336,8 +342,8 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
           recipient: payload.name,
           recipientEmail: payload.email,
           type: "Payment Receipt",
-          subject: `Welcome to IronPulse — Invoice ${invNo}`,
-          body: `Hi ${payload.name}, your ${pkg.name} plan is active until ${expiryDate}. Portal login credentials have been emailed.`,
+          subject: `Welcome — Invoice ${invNo}`,
+          body: `Hi ${payload.name}, your ${packageName} is active until ${expiryDate}.`,
           status: "sent",
         };
 
@@ -348,9 +354,9 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
           notifications: [welcomeNotif, ...prev.notifications],
         };
       });
-      showToast(`Member "${payload.name}" added & GST invoice generated.`);
+      showToast(`Member "${payload.name}" added${payload.initialPayment > 0 ? " & invoice generated" : ""}.`);
     },
-    [persist, showToast]
+    [persist, showToast, user?.name]
   );
 
   const logPayment: GymContextValue["logPayment"] = useCallback(

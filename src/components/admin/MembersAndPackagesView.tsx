@@ -249,7 +249,14 @@ export function MembersAndPackagesView({ subTab }: { subTab: "members" | "packag
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
-              {filtered.map((m) => {
+              {filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="px-4 py-8 text-center text-xs text-slate-500">
+                    No members found. Click <strong>Onboard New Member</strong> to add your first member.
+                  </td>
+                </tr>
+              ) : (
+                filtered.map((m) => {
                 const badge = getStatusBadge(m.status);
                 const daysLeft = getDaysRemaining(m.expiryDate);
                 return (
@@ -316,7 +323,8 @@ export function MembersAndPackagesView({ subTab }: { subTab: "members" | "packag
                         <button
                           onClick={() => {
                             const pkg = state.packages.find((p) => p.id === m.packageId) ?? state.packages[0];
-                            renewMember(m.id, pkg.id, "UPI", Math.round(pkg.price * 1.18));
+                            if (!pkg) return;
+                            renewMember(m.id, pkg.id, "UPI", Math.round(pkg.price * (1 + pkg.gstPercent / 100)));
                           }}
                           className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-emerald-600 transition"
                         >
@@ -326,7 +334,8 @@ export function MembersAndPackagesView({ subTab }: { subTab: "members" | "packag
                     </td>
                   </tr>
                 );
-              })}
+              })
+              )}
             </tbody>
           </table>
         </div>
@@ -390,13 +399,19 @@ export function MembersAndPackagesView({ subTab }: { subTab: "members" | "packag
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm pt-2 border-t border-slate-100">
-              <select value={packageId} onChange={(e) => setPackageId(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2">
-                {state.packages.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name} — {formatINR(Math.round(p.price * 1.18))} (incl. GST)
-                  </option>
-                ))}
-              </select>
+              {state.packages.length === 0 ? (
+                <div className="sm:col-span-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                  No packages created yet — member will be added on a <strong>Custom Plan (1 month)</strong> using the Amount Paid below. You can create packages in the <strong>Packages</strong> tab anytime.
+                </div>
+              ) : (
+                <select value={packageId} onChange={(e) => setPackageId(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2">
+                  {state.packages.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name} — {formatINR(Math.round(p.price * (1 + p.gstPercent / 100)))} (incl. GST)
+                    </option>
+                  ))}
+                </select>
+              )}
               <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2" />
               <input type="number" min={0} placeholder="Amount Paid Now (₹)" value={initialPayment} onChange={(e) => setInitialPayment(e.target.value)} className="rounded-xl border border-slate-300 px-3 py-2" />
               <select value={paymentMode} onChange={(e) => setPaymentMode(e.target.value as PaymentMode)} className="rounded-xl border border-slate-300 px-3 py-2">

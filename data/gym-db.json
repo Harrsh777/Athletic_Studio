@@ -14,12 +14,38 @@
   "automationRules": [],
   "staffAttendanceLogs": [],
   "payrollRuns": [],
-  "auditLogs": [],
+  "auditLogs": [
+    {
+      "id": "aud-1798699036959-34",
+      "actor": "Vikram Rathore (Owner)",
+      "action": "Sign In",
+      "module": "Auth",
+      "details": "Signed in as admin (admin123)",
+      "timestamp": "2026-12-31T06:37:16.959Z"
+    }
+  ],
   "lateFeeSettings": {
     "graceDays": 5,
     "flatFee": 250,
     "dailyFee": 50,
     "autoApply": true
+  },
+  "smtpConfig": {
+    "host": "",
+    "port": 587,
+    "secure": false,
+    "user": "",
+    "password": "",
+    "fromName": "Gym Management OS",
+    "fromEmail": "",
+    "enabled": false
+  },
+  "biometricConfig": {
+    "serviceUrl": "https://bi-04c6ecf01ddc44d3b336669aa60f06ca.ecs.us-east-1.on.aws",
+    "apiKey": "9943416c7c2c752fe01040c28068a9991f646caece274e9825c7e55448c50f4d",
+    "matchThreshold": 0.62,
+    "requireLiveness": false,
+    "cooldownMinutes": 1
   },
   "biometricTemplates": []
 }
