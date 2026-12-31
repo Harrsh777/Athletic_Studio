@@ -9,7 +9,9 @@ import {
   SmtpConfig,
 } from "@/lib/types";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", "gym-data")
+  : path.join(process.cwd(), "data");
 const DB_FILE = path.join(DATA_DIR, "gym-db.json");
 const SUPABASE_STORE_TABLE = "gym_app_store";
 const SUPABASE_STORE_ID = "primary";
