@@ -181,14 +181,24 @@ export default function BiometricKioskPage() {
       await refreshFromServer();
 
       if (data.ok) {
+        const isOut = data.action === "check_out";
         setResult({
           ok: true,
-          title: `Welcome, ${data.personName}`,
+          title: isOut ? `Checked Out — ${data.personName}` : `Checked In — ${data.personName}`,
           subtitle:
             mode === "staff"
-              ? `Staff attendance marked (${data.role})`
-              : `Check-in allowed • Expires ${data.expiryDate}`,
+              ? data.message || `${data.role} attendance recorded`
+              : data.message || `Expires ${data.expiryDate}`,
           severity: "green",
+          confidence: data.confidence,
+          time: data.time || new Date().toLocaleTimeString(),
+        });
+      } else if (data.decision === "already_marked") {
+        setResult({
+          ok: false,
+          title: `Already Marked — ${data.personName}`,
+          subtitle: data.message || "Attendance already completed for today.",
+          severity: "amber",
           confidence: data.confidence,
           time: data.time || new Date().toLocaleTimeString(),
         });
@@ -734,9 +744,9 @@ export default function BiometricKioskPage() {
           </div>
 
           <div className="mt-4 rounded-[4px] border border-[#3b3232] bg-[#0c0a0a] p-3.5 text-xs text-[#bdb1aa] space-y-1.5">
-            <div className="font-bold text-[#f3ece6]">To start Zexovo Biometric AI Service:</div>
+            <div className="font-bold text-[#f3ece6]">To start local Biometric AI Service:</div>
             <code className="block rounded-[3px] bg-[#191515] p-2 text-[#f3ece6] font-mono text-[11px] select-text">
-              cd D:\Zexovo\Zexovo_School\biometric-service
+              cd D:\Personal\gym_management\biometric-service
               <br />
               uvicorn app.main:app --host 127.0.0.1 --port 8010
             </code>

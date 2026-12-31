@@ -109,7 +109,7 @@ export function BiometricSettingsView() {
               {health?.enrolledCount ?? 0} face template(s) enrolled
             </p>
             <p className="text-[11px] text-slate-400 mt-1">
-              Source service: <code className="font-mono">D:\Zexovo\Zexovo_School\biometric-service</code>
+              Local service: <code className="font-mono">d:\Personal\gym_management\biometric-service</code> (strict auto 1 check-in + 1 check-out/day)
             </p>
           </div>
         </div>

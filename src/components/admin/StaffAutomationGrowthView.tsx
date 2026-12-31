@@ -10,10 +10,12 @@ import {
   Trash2,
   Plus,
   CheckCircle2,
+  FileSpreadsheet,
 } from "lucide-react";
 import { useGym } from "@/lib/store";
 import { formatINR } from "@/lib/format";
 import { CallLogEntry, GymNotice, StaffMember } from "@/lib/types";
+import { BulkStaffImportModal } from "@/components/admin/BulkStaffImportModal";
 
 export function StaffAutomationGrowthView({
   subTab,
@@ -32,6 +34,7 @@ export function StaffAutomationGrowthView({
   } = useGym();
 
   // Add staff state
+  const [bulkOpen, setBulkOpen] = useState(false);
   const [stfName, setStfName] = useState("");
   const [stfRole, setStfRole] = useState<StaffMember["role"]>("Trainer");
   const [stfPhone, setStfPhone] = useState("");
@@ -85,10 +88,17 @@ export function StaffAutomationGrowthView({
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100">
+          <div className="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-sm font-bold text-slate-900">
               Staff Directory, Shifts, Attendance &amp; Payroll
             </h3>
+            <button
+              type="button"
+              onClick={() => setBulkOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition"
+            >
+              <FileSpreadsheet className="h-3.5 w-3.5" /> Bulk Import Excel
+            </button>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -103,7 +113,15 @@ export function StaffAutomationGrowthView({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
-                {state.staff.map((st) => (
+                {state.staff.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="px-4 py-8 text-center text-xs text-slate-500">
+                      No staff added yet. Add a staff member below or click{" "}
+                      <strong>Bulk Import Excel</strong>.
+                    </td>
+                  </tr>
+                ) : (
+                  state.staff.map((st) => (
                   <tr key={st.id}>
                     <td className="px-4 py-3">
                       <div className="font-semibold text-slate-900">{st.name}</div>
@@ -135,7 +153,8 @@ export function StaffAutomationGrowthView({
                       </button>
                     </td>
                   </tr>
-                ))}
+                ))
+                )}
               </tbody>
             </table>
           </div>
@@ -185,6 +204,8 @@ export function StaffAutomationGrowthView({
             Add Staff Member
           </button>
         </form>
+
+        <BulkStaffImportModal open={bulkOpen} onClose={() => setBulkOpen(false)} />
       </div>
     );
   }

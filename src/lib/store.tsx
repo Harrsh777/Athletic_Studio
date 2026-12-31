@@ -14,7 +14,7 @@ import {
   AuthUser,
   ServiceSlot,
 } from "./types";
-import { createInitialSeed } from "./seed";
+import { createEmptyState } from "./empty-state";
 import {
   addMonthsISO,
   nextInvoiceNo,
@@ -26,9 +26,18 @@ import { clearSession, getSession, saveSession } from "./auth";
 
 const STORAGE_KEY = "ironpulse_gym_db_v1";
 
+export interface DbStatusInfo {
+  backend: "supabase" | "local_fallback";
+  supabaseConfigured: boolean;
+  supabaseConnected: boolean;
+  migrationNeeded: boolean;
+  error?: string;
+}
+
 interface GymContextValue {
   state: GymState;
   hydrated: boolean;
+  dbStatus: DbStatusInfo | null;
   user: AuthUser | null;
   authReady: boolean;
   toast: string | null;
@@ -123,8 +132,9 @@ interface GymContextValue {
 const GymContext = createContext<GymContextValue | null>(null);
 
 export function GymProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<GymState>(() => createInitialSeed());
+  const [state, setState] = useState<GymState>(() => createEmptyState());
   const [hydrated, setHydrated] = useState(false);
+  const [dbStatus, setDbStatus] = useState<DbStatusInfo | null>(null);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -143,9 +153,9 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
         const data = await res.json();
         if (data?.state) {
           setState(data.state as GymState);
-          if (typeof window !== "undefined") {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data.state));
-          }
+        }
+        if (data?.dbStatus) {
+          setDbStatus(data.dbStatus as DbStatusInfo);
         }
       }
     } catch {
@@ -166,6 +176,9 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
           if (data?.state) {
             setState(data.state as GymState);
           }
+          if (data?.dbStatus) {
+            setDbStatus(data.dbStatus as DbStatusInfo);
+          }
         }
         if (active && meRes.ok) {
           const meData = await meRes.json();
@@ -181,12 +194,6 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
         }
       } catch {
         if (active) {
-          try {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) setState(JSON.parse(saved) as GymState);
-          } catch {
-            // fallback seed
-          }
           setUser(getSession());
         }
       } finally {
@@ -205,14 +212,16 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
   const persist = useCallback((updater: (prev: GymState) => GymState) => {
     setState((prev) => {
       const next = updater(prev);
-      if (typeof window !== "undefined") {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      }
       void fetch("/api/db", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ state: next }),
-      }).catch(() => {});
+      })
+        .then((r) => r.json())
+        .then((data) => {
+          if (data?.dbStatus) setDbStatus(data.dbStatus as DbStatusInfo);
+        })
+        .catch(() => {});
       return next;
     });
   }, []);
@@ -236,17 +245,17 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
     })
       .then((r) => r.json())
       .then((data) => {
-        const fresh = (data?.state as GymState) || createInitialSeed();
+        const fresh = (data?.state as GymState) || createEmptyState();
         if (typeof window !== "undefined") {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          localStorage.removeItem(STORAGE_KEY);
         }
         setState(fresh);
-        showToast("Server database reset to initial defaults.");
+        if (data?.dbStatus) setDbStatus(data.dbStatus as DbStatusInfo);
+        showToast("Database cleared to empty state.");
       })
       .catch(() => {
-        const fresh = createInitialSeed();
-        setState(fresh);
-        showToast("Demo data reset to initial defaults.");
+        setState(createEmptyState());
+        showToast("Database reset failed.");
       });
   }, [showToast]);
 
@@ -893,7 +902,7 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
               gstPaid: 0,
               mode: "Bank Transfer",
               billRef: `PAY-${monthLabel.replace(/\s+/g, "-").toUpperCase()}`,
-              loggedBy: "Vikram Rathore (Owner)",
+              loggedBy: user?.name || "Admin",
               status: "approved",
             },
             ...prev.expenses,
@@ -1052,6 +1061,7 @@ export function GymProvider({ children }: { children: React.ReactNode }) {
       value={{
         state,
         hydrated,
+        dbStatus,
         user,
         authReady,
         toast,

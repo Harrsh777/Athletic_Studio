@@ -63,7 +63,7 @@ const NAV_ITEMS: { id: AdminTab; label: string; icon: React.ElementType }[] = [
 
 export default function AdminPortalPage() {
   const router = useRouter();
-  const { state, user, authReady, logout, resetDemoData } = useGym();
+  const { state, dbStatus, user, authReady, logout, resetDemoData } = useGym();
   const [tab, setTab] = useState<AdminTab>("overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -214,7 +214,11 @@ export default function AdminPortalPage() {
                 {NAV_ITEMS.find((i) => i.id === tab)?.label}
               </h1>
               <p className="text-xs text-[#bdb1aa] mt-1">
-                Shared live database — changes reflect immediately in Customer Portal
+                {dbStatus?.backend === "supabase"
+                  ? "Connected to Supabase PostgreSQL (live)"
+                  : dbStatus?.migrationNeeded
+                  ? "Supabase connected — run SQL migration to enable cloud tables"
+                  : "Live database connected"}
               </p>
             </div>
           </div>
@@ -236,6 +240,18 @@ export default function AdminPortalPage() {
         </header>
 
         <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
+          {dbStatus?.migrationNeeded && (
+            <div className="mb-5 rounded-[6px] border border-[#e3131f]/60 bg-[#e3131f]/10 px-4 py-3 text-xs text-[#f3ece6] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <strong className="text-[#ff6a70]">Supabase Migration Needed:</strong>{" "}
+                Your Supabase project is connected, but tables do not exist yet. Run{" "}
+                <code className="font-mono bg-[#0c0a0a] px-1.5 py-0.5 rounded">
+                  supabase/migrations/001_initial_schema.sql
+                </code>{" "}
+                in your Supabase SQL Editor. Until then, changes persist locally in empty-start mode.
+              </div>
+            </div>
+          )}
           {tab === "overview" && (
             <div className="space-y-6">
               {/* KPI Grid */}
@@ -364,22 +380,26 @@ export default function AdminPortalPage() {
                     </button>
                   </div>
                   <div className="space-y-2">
-                    {state.payments.slice(0, 4).map((p) => (
-                      <div
-                        key={p.id}
-                        className="flex items-center justify-between rounded-[4px] bg-[#0c0a0a] border border-[#3b3232] px-3.5 py-2.5 text-xs"
-                      >
-                        <div>
-                          <div className="font-bold text-[#f3ece6]">{p.memberName}</div>
-                          <div className="text-[#bdb1aa]">
-                            {p.mode} • {p.date}
+                    {state.payments.length === 0 ? (
+                      <p className="text-xs text-[#bdb1aa]">No payments recorded yet.</p>
+                    ) : (
+                      state.payments.slice(0, 4).map((p) => (
+                        <div
+                          key={p.id}
+                          className="flex items-center justify-between rounded-[4px] bg-[#0c0a0a] border border-[#3b3232] px-3.5 py-2.5 text-xs"
+                        >
+                          <div>
+                            <div className="font-bold text-[#f3ece6]">{p.memberName}</div>
+                            <div className="text-[#bdb1aa]">
+                              {p.mode} • {p.date}
+                            </div>
+                          </div>
+                          <div className="font-display text-2xl font-black text-[#f3ece6] tabular-nums">
+                            {formatINR(p.amount)}
                           </div>
                         </div>
-                        <div className="font-display text-2xl font-black text-[#f3ece6] tabular-nums">
-                          {formatINR(p.amount)}
-                        </div>
-                      </div>
-                    ))}
+                      ))
+                    )}
                   </div>
                 </div>
               </div>

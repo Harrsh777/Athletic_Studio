@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { readDb, resetDb, writeDb } from "@/lib/server/db";
+import { readDbAsync, resetDbAsync, writeDbAsync } from "@/lib/server/db";
 import { GymState } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-function sanitizeForClient(db: ReturnType<typeof readDb>): GymState {
+function sanitizeForClient(db: Awaited<ReturnType<typeof readDbAsync>>["db"]): GymState {
   const { biometricTemplates: _omit, ...rest } = db;
   void _omit;
   return {
@@ -19,10 +19,11 @@ function sanitizeForClient(db: ReturnType<typeof readDb>): GymState {
 }
 
 export async function GET() {
-  const db = readDb();
+  const { db, status } = await readDbAsync();
   return NextResponse.json({
     state: sanitizeForClient(db),
     enrolledTemplatesCount: db.biometricTemplates.length,
+    dbStatus: status,
   });
 }
 
@@ -34,7 +35,7 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: "Missing state payload" }, { status: 400 });
     }
 
-    const current = readDb();
+    const { db: current } = await readDbAsync();
     const next = {
       ...current,
       ...incoming,
@@ -44,8 +45,8 @@ export async function PUT(req: Request) {
       biometricTemplates: current.biometricTemplates,
       auditLogs: current.auditLogs,
     };
-    writeDb(next);
-    return NextResponse.json({ ok: true });
+    const dbStatus = await writeDbAsync(next);
+    return NextResponse.json({ ok: true, dbStatus });
   } catch {
     return NextResponse.json({ error: "Failed to persist database state" }, { status: 500 });
   }
@@ -55,8 +56,8 @@ export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => ({}));
     if (body.action === "reset") {
-      const fresh = resetDb();
-      return NextResponse.json({ state: sanitizeForClient(fresh) });
+      const { db: fresh, status } = await resetDbAsync();
+      return NextResponse.json({ state: sanitizeForClient(fresh), dbStatus: status });
     }
     return NextResponse.json({ error: "Unknown action" }, { status: 400 });
   } catch {

@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
-import { appendAudit, readDb, writeDb } from "@/lib/server/db";
+import { appendAudit, readDbAsync, writeDbAsync } from "@/lib/server/db";
 import { callBiometricEnrollExtract } from "@/lib/server/biometric";
+import { encryptEmbedding } from "@/lib/server/crypto";
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
     const personId = String(body.personId || "").trim();
-    const personType = body.personType === "staff" ? "staff" : "member";
+    const personType = body.personType === "member" ? "member" : "staff";
     const images = Array.isArray(body.images) ? (body.images as string[]) : [];
 
     if (!personId || images.length === 0) {
@@ -16,7 +17,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const db = readDb();
+    const { db } = await readDbAsync();
     const person =
       personType === "staff"
         ? db.staff.find((s) => s.id === personId)
@@ -42,9 +43,10 @@ export async function POST(req: Request) {
       );
     }
 
-    const embeddings = accepted.map((s: { embedding: number[] }) => s.embedding);
+    const embeddings = accepted.map((s: { embedding: number[] }) =>
+      encryptEmbedding(s.embedding)
+    );
 
-    // Replace existing templates for this person
     db.biometricTemplates = db.biometricTemplates.filter(
       (t) => !(t.personId === personId && t.personType === personType)
     );
@@ -70,7 +72,7 @@ export async function POST(req: Request) {
       "Biometrics",
       `Enrolled ${embeddings.length} face template(s) for ${personType} ${person.name} (${extracted.model_name || "arcface"})`
     );
-    writeDb(db);
+    await writeDbAsync(db);
 
     return NextResponse.json({
       ok: true,
@@ -85,7 +87,7 @@ export async function POST(req: Request) {
         error:
           err instanceof Error
             ? err.message
-            : "Biometric enrollment failed. Ensure Zexovo biometric-service is running on port 8010.",
+            : "Biometric enrollment failed. Ensure biometric-service is running on port 8010.",
       },
       { status: 503 }
     );

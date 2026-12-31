@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { appendAudit, readDb, writeDb } from "@/lib/server/db";
+import { appendAudit, readDbAsync, writeDbAsync } from "@/lib/server/db";
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const db = readDb();
+    const { db } = await readDbAsync();
     const prev = db.biometricConfig!;
 
     db.biometricConfig = {
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
       apiKey: body.apiKey !== undefined ? String(body.apiKey).trim() : prev.apiKey,
       matchThreshold: Number(body.matchThreshold ?? prev.matchThreshold) || 0.62,
       requireLiveness: Boolean(body.requireLiveness),
-      cooldownMinutes: Number(body.cooldownMinutes ?? prev.cooldownMinutes) || 15,
+      cooldownMinutes: Number(body.cooldownMinutes ?? prev.cooldownMinutes) || 1,
     };
 
     appendAudit(
@@ -22,7 +22,7 @@ export async function POST(req: Request) {
       "Biometrics",
       `URL: ${db.biometricConfig.serviceUrl} | Threshold: ${db.biometricConfig.matchThreshold}`
     );
-    writeDb(db);
+    await writeDbAsync(db);
 
     return NextResponse.json({ ok: true, config: db.biometricConfig });
   } catch {
